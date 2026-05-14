@@ -1,0 +1,23 @@
+# Dockerfile para IP Analyzer (Full Stack)
+FROM node:20-alpine AS build
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Stage de Producción
+FROM node:20-alpine
+WORKDIR /app
+RUN apk add --no-cache openssh-client iputils
+
+COPY package*.json ./
+RUN npm install --production
+
+# Copiar el build del front y el server
+COPY --from=build /app/dist ./dist
+COPY . .
+
+EXPOSE 3001
+CMD ["node", "server.js"]

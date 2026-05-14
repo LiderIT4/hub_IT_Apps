@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>StockIT | Su Presencia</title>
+    
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "sp-dark": "#1e293b",
+                        "sp-accent": "#fbbf24",
+                        "sp-bg": "#f8fafc"
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; height: 100vh; overflow: hidden; background-color: #f8fafc; }
+        .sidebar { width: 260px; background: #1e293b; flex-shrink: 0; }
+        .nav-link { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #94a3b8; border-radius: 8px; font-weight: 500; transition: all 0.2s; text-decoration: none; }
+        .nav-link:hover { background: #334155; color: white; }
+        .nav-link.active { background: rgba(251, 191, 36, 0.1); color: #fbbf24; }
+    </style>
+</head>
+<body class="flex">
+    <!-- Sidebar -->
+    <aside class="sidebar flex flex-col text-white shadow-xl">
+        <div class="p-8 border-b border-white/5" style="padding: 2rem;">
+            <div style="font-size: 1.25rem; font-weight: 700;">Su Presencia</div>
+            <div style="font-size: 10px; color: #fbbf24; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem;">IT Operations</div>
+        </div>
+        <nav style="flex: 1; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+            <a href="http://localhost:3000" class="nav-link">
+                <i data-lucide="layout-dashboard" style="width: 1.25rem;"></i> Dashboard Central
+            </a>
+            <a href="http://localhost:8000/printers" class="nav-link">
+                <i data-lucide="printer" style="width: 1.25rem;"></i> Impresoras
+            </a>
+            <div class="nav-link active">
+                <i data-lucide="box" style="width: 1.25rem;"></i> StockIT (Python)
+            </div>
+            <a href="http://localhost:5173" class="nav-link">
+                <i data-lucide="network" style="width: 1.25rem;"></i> Analizador IP
+            </a>
+            <a href="http://localhost:8501" class="nav-link">
+                <i data-lucide="camera" style="width: 1.25rem;"></i> IA Scanner Mobile
+            </a>
+        </nav>
+        <div style="padding: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); font-size: 10px; color: #64748b; text-align: center;">
+            INGENIERÍA IT © 2026
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+        <!-- Header -->
+        <header style="height: 70px; background: white; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; flex-shrink: 0;">
+            <div style="display: flex; flex-direction: column;">
+                <h2 style="font-size: 1.25rem; font-weight: 700; color: #1e293b;">StockIT - Gestión de Activos</h2>
+                <p style="font-size: 10px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem;">
+                    Aplicación diseñada para <span style="color: #0f172a; font-style: italic;">El Lugar de Su Presencia</span>
+                </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Admin IT</span>
+                <div style="width: 2rem; height: 2rem; border-radius: 9999px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8;">
+                    <i data-lucide="user" style="width: 1rem;"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main View -->
+        <main style="flex: 1; padding: 2rem; overflow-y: auto; display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; max-width: 32rem;">
+                <div style="width: 4rem; height: 4rem; background: #ebf5ff; color: #3b82f6; border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                    <i data-lucide="box" style="width: 2rem; height: 2rem;"></i>
+                </div>
+                <h3 style="font-size: 1.5rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem;">Bienvenido a StockIT</h3>
+                <p style="color: #64748b; font-size: 1.125rem; line-height: 1.625;">
+                    Esta es la base de tu nueva aplicación de gestión de activos desarrollada en <b>Python + Flask</b>.
+                </p>
+                <div style="margin-top: 2rem; padding: 1.5rem; background: white; border: 1px solid #e2e8f0; border-radius: 1rem; text-align: left;">
+                    <h4 style="font-size: 0.875rem; font-weight: 700; color: #1e293b; text-transform: uppercase; margin-bottom: 1rem;">Próximos pasos recomendados:</h4>
+                    <ul style="font-size: 0.875rem; color: #64748b; line-height: 2;">
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; color: #10b981;"></i> Definir modelos de base de datos (SQLite/JSON)</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; color: #10b981;"></i> Crear formularios de entrada de inventario</li>
+                        <li style="display: flex; align-items: center; gap: 0.5rem;"><i data-lucide="check-circle" style="width: 1rem; color: #10b981;"></i> Implementar filtros por categoría (Laptops, Teclados, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

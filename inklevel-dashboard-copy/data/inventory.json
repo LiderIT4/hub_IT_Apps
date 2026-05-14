@@ -1,0 +1,388 @@
+{
+  "cp2025": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "304a",
+        "color": "MAGENTA",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "304a",
+        "color": "CIAN",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "304a",
+        "color": "YELLOW",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "304a",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 1
+      }
+    ],
+    "offices": "Producción piso 3"
+  },
+  "hp4720": {
+    "supplies": [
+      {
+        "type": "Cartucho",
+        "reference": "46 CZ637A",
+        "color": "B&W",
+        "minStock": 5,
+        "currentStock": 2
+      },
+      {
+        "type": "Cartucho",
+        "reference": "46 Color CZ638AL",
+        "color": "TRICOLOR",
+        "minStock": 5,
+        "currentStock": 2
+      }
+    ],
+    "offices": "Coffe David Casallas, Camerino Nogal, Emisora, Gerizim"
+  },
+  "hp477dw": {
+    "supplies": [
+      {
+        "type": "Cartucho",
+        "reference": "XL HP 974X",
+        "color": "B&W",
+        "minStock": 5,
+        "currentStock": 0
+      },
+      {
+        "type": "Cartucho",
+        "reference": "HP 974X",
+        "color": "YELLOW",
+        "minStock": 5,
+        "currentStock": 2
+      },
+      {
+        "type": "Cartucho",
+        "reference": "HP 974X",
+        "color": "MAGENTA",
+        "minStock": 5,
+        "currentStock": 3
+      },
+      {
+        "type": "Cartucho",
+        "reference": "HP 974X",
+        "color": "CIAN",
+        "minStock": 5,
+        "currentStock": 1
+      }
+    ],
+    "offices": "Financiera, Pastor, SPP, Mantenimiento, Cooperativa"
+  },
+  "hpSmartTank510": {
+    "supplies": [
+      {
+        "type": "Botella de tinta",
+        "reference": "GT753 / GT53XL",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 1
+      },
+      {
+        "type": "Botella de tinta",
+        "reference": "G752",
+        "color": "CIAN",
+        "minStock": 2,
+        "currentStock": 5
+      },
+      {
+        "type": "Botella de tinta",
+        "reference": "G752",
+        "color": "YELLOW",
+        "minStock": 2,
+        "currentStock": 5
+      },
+      {
+        "type": "Botella de tinta",
+        "reference": "G752",
+        "color": "MAGENTA",
+        "minStock": 2,
+        "currentStock": 4
+      },
+      {
+        "type": "Cabezal de Impresión",
+        "reference": "GT X4E74A",
+        "color": "TRICOLOR",
+        "minStock": 2,
+        "currentStock": 0
+      },
+      {
+        "type": "Cabezal de Impresión",
+        "reference": "GT X4E75A",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 0
+      }
+    ],
+    "offices": "Bodega Coffee Castellana, Bodega Producción Teatro"
+  },
+  "hp_m1212nf": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "78A",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 2
+      }
+    ],
+    "offices": "Estudio Grabacion piso 4 admin"
+  },
+  "konica": {
+    "supplies": [
+      {
+        "type": "Developer Unit",
+        "reference": "DV311K",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Developer Unit",
+        "reference": "DV311M",
+        "color": "MAGENTA",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Developer Unit",
+        "reference": "DV311C",
+        "color": "CIAN",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Developer Unit",
+        "reference": "DV311Y",
+        "color": "YELLOW",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "TN216K",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "TN216M",
+        "color": "MAGENTA",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "TN216C",
+        "color": "CIAN",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "TN216Y",
+        "color": "YELLOW",
+        "minStock": 1,
+        "currentStock": 1
+      }
+    ],
+    "offices": "InHouse"
+  },
+  "toshiba": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "T-FC50UK",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "T-FC50UM",
+        "color": "MAGENTA",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "T-FC50UC",
+        "color": "CIAN",
+        "minStock": 1,
+        "currentStock": 1
+      },
+      {
+        "type": "Toner",
+        "reference": "T-FC50UY",
+        "color": "YELLOW",
+        "minStock": 1,
+        "currentStock": 1
+      }
+    ],
+    "offices": "Administrativa, Ed. admin. Piso 5, Ed. admin. Piso 6"
+  },
+  "HP LaserJet 1020": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "12A",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 1
+      }
+    ],
+    "offices": "SPP Bodega despachos"
+  },
+  "HP LaserJet M15w": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "48A",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 0
+      }
+    ],
+    "offices": "Oficina MVNL"
+  },
+  "Hp LaserJet M281fdw": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "410X",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 3
+      },
+      {
+        "type": "Toner",
+        "reference": "410A",
+        "color": "MAGENTA",
+        "minStock": 2,
+        "currentStock": 2
+      },
+      {
+        "type": "Toner",
+        "reference": "410A",
+        "color": "CIAN",
+        "minStock": 2,
+        "currentStock": 2
+      },
+      {
+        "type": "Toner",
+        "reference": "410A",
+        "color": "YELLOW",
+        "minStock": 2,
+        "currentStock": 2
+      }
+    ],
+    "offices": "Biblioteca Berea"
+  },
+  "HP LaserJet p1102w": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "85A",
+        "color": "B&W",
+        "minStock": 5,
+        "currentStock": 4
+      }
+    ],
+    "offices": "Camerino Castellana Pastor, Bajos Exclusivos, Campestre"
+  },
+  "HP LaserJet P1606": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "CE278ac",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 1
+      }
+    ],
+    "offices": "Master Auditorio Fotografos"
+  },
+  "HP LaserJet Pro M102w": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "17A CF217A",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 1
+      }
+    ],
+    "offices": "Pastor Casa"
+  },
+  "HP LaserJet pro m203dw": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "30A",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 0
+      }
+    ],
+    "offices": "Parqueadero "
+  },
+  "HP LaserJet Pro M402n": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "26a",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 2
+      }
+    ],
+    "offices": "Ed. Administrativo 203 Cooperativa"
+  },
+  "Samsung ML1660": {
+    "supplies": [
+      {
+        "type": "Toner",
+        "reference": "104s",
+        "color": "B&W",
+        "minStock": 2,
+        "currentStock": 2
+      }
+    ],
+    "offices": "Oficina Fuente piso 6 (Cocina)"
+  },
+  "HPSmartTank580-590": {
+    "supplies": [
+      {
+        "type": "Cabezal de Impresión",
+        "reference": "X4E75A",
+        "color": "B&W",
+        "minStock": 1,
+        "currentStock": 0
+      },
+      {
+        "type": "Cabezal de Impresión",
+        "reference": "M0H50A",
+        "color": "TRICOLOR",
+        "minStock": 1,
+        "currentStock": 0
+      }
+    ],
+    "offices": "Cocina Piso 7"
+  }
+}

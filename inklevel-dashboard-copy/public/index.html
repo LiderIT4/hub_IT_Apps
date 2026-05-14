@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>IT Printers Operations | NOC Dashboard</title>
+    
+    <!-- React & Dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="http://10.10.5.189:3000/master-design.css">
+
+    <script>
+        // Sync theme from URL or localStorage
+        const urlParams = new URLSearchParams(window.location.search);
+        const themeParam = urlParams.get('theme');
+        if (themeParam) {
+            localStorage.setItem('theme', themeParam);
+        }
+        
+        const initialTheme = localStorage.getItem('theme') || 'dark';
+        if (initialTheme !== 'light') {
+            document.documentElement.classList.add('dark');
+        }
+
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-main': 'var(--bg-main)',
+                        'bg-card': 'var(--bg-card)',
+                        'accent': 'var(--accent)',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { height: 100vh; overflow: hidden; background-color: var(--bg-main); }
+        .sidebar { width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border); flex-shrink: 0; }
+        .nav-btn { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: var(--text-muted); border-radius: 12px; font-weight: 500; transition: var(--transition); text-align: left; margin-bottom: 4px; }
+        .nav-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
+        .nav-btn.active { background: rgba(245, 158, 11, 0.1); color: var(--accent); }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column !important; overflow-y: auto !important; height: auto !important; }
+            .sidebar { width: 100% !important; height: auto !important; border-right: none; border-bottom: 1px solid var(--border); }
+            nav { display: flex !important; overflow-x: auto !important; padding: 10px !important; gap: 8px !important; }
+            .nav-btn { white-space: nowrap !important; padding: 10px !important; font-size: 11px !important; }
+        }
+    </style>
+</head>
+<body class="screen-protect flex">
+    <div id="root" class="w-full h-full flex"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useMemo } = React;
+
+        const Sidebar = ({ activeTab, setTab }) => {
+            const [autoRotate, setAutoRotate] = useState(true);
+
+            useEffect(() => {
+                const getCookie = (name) => {
+                    const value = `; ${document.cookie}`;
+                    const parts = value.split(`; ${name}=`);
+                    if (parts.length === 2) return parts.pop().split(';').shift();
+                };
+                setAutoRotate(getCookie('autoRotate') !== 'false');
+            }, []);
+
+            const toggleRotate = (e) => {
+                const newVal = e.target.checked;
+                setAutoRotate(newVal);
+                document.cookie = `autoRotate=${newVal}; path=/; max-age=${30*24*60*60}`;
+                // Recargar para que el script auto-rotate.js detecte el cambio inmediatamente
+                window.location.reload();
+            };
+
+            return (
+                <aside className="sidebar flex flex-col text-white shadow-xl">
+                    <div className="p-8 border-b border-white/5">
+                        <div className="text-xl font-bold tracking-tight">Su Presencia</div>
+                        <div className="text-[10px] text-accent font-bold uppercase tracking-widest mt-1">IT OPERATIONS</div>
+                    </div>
+                    <nav className="flex-1 p-6 space-y-3 mt-4">
+                        <a href="http://10.10.5.189:3000" className="nav-btn">
+                            <i data-lucide="layout-dashboard" className="w-5"></i> Control Hub
+                        </a>
+                        
+                        <div className="space-y-3">
+                            <button onClick={() => setTab('dashboard')} className={`nav-btn ${activeTab === 'dashboard' ? 'active' : ''}`}>
+                                <i data-lucide="printer" className="w-5"></i> Impresoras
+                            </button>
+                            
+                            <div className="ml-9 border-l border-white/10 pl-2">
+                                <button onClick={() => setTab('supplies')} className={`nav-btn py-2 text-[13px] ${activeTab === 'supplies' ? 'active' : ''}`}>
+                                    <i data-lucide="package" className="w-4"></i> Inventario Insumos
+                                </button>
+                            </div>
+                        </div>
+
+                        <a href="http://10.10.5.189:5173" className="nav-btn">
+                            <i data-lucide="network" className="w-5"></i> Analizador IP
+                        </a>
+                        <a href="http://10.10.5.189:8501" className="nav-btn">
+                            <i data-lucide="box" className="w-5"></i> StockIT Dashboard
+                        </a>
+                        <a href="http://10.10.5.189:3000/aruba" className="nav-btn">
+                            <i data-lucide="globe" className="w-5"></i> Aruba Monitor
+                        </a>
+                        
+                        <div className="pt-6 border-t border-white/5 mt-4">
+                            <div className="flex items-center justify-between px-2">
+                                <div className="flex items-center gap-2 text-slate-500">
+                                    <i data-lucide="refresh-cw" className="w-3"></i>
+                                    <span className="text-[10px] font-bold uppercase tracking-wider">Rotación</span>
+                                </div>
+                                <label className="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked={autoRotate} onChange={toggleRotate} className="sr-only peer" />
+                                    <div className="w-8 h-4 bg-white/10 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-slate-400 after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-accent peer-checked:after:bg-slate-900"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </nav>
+                    <div className="p-6 border-t border-white/5 text-[10px] text-slate-500 text-center opacity-50">
+                        NOC INTERFACE © 2026
+                    </div>
+                </aside>
+            );
+        };
+
+        const Header = ({ title, children }) => (
+            <header className="h-[70px] bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between px-10 flex-shrink-0 w-full transition-colors">
+                <div className="flex flex-col">
+                    <h2 className="text-xl font-bold text-slate-800 dark:text-white">{title}</h2>
+                    <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest leading-none mt-1">
+                        Aplicación diseñada para <span className="text-slate-900 dark:text-accent italic">El Lugar de Su Presencia</span>
+                    </p>
+                </div>
+                <div className="flex items-center gap-4">
+                    {children}
+                     <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-400 dark:text-slate-300">
+                        <i data-lucide="user" className="w-4"></i>
+                     </div>
+                </div>
+            </header>
+        );
+
+        const DashboardView = () => {
+            const [printers, setPrinters] = useState([]);
+            
+            useEffect(() => {
+                fetch('/api/printers').then(r => r.json()).then(data => setPrinters(data.printers || []));
+                const es = new EventSource('/api/printers/status-stream');
+                es.onmessage = e => {
+                    try {
+                        const obj = JSON.parse(e.data);
+                        if (obj.printer) {
+                            setPrinters(prev => prev.map(p => p.name === obj.printer.name ? { ...p, cached: obj.printer } : p));
+                        }
+                    } catch(err) {}
+                };
+                return () => es.close();
+            }, []);
+
+            useEffect(() => { if(window.lucide) window.lucide.createIcons(); });
+            
+            const [updating, setUpdating] = useState({});
+
+            const handleForceUpdate = (printer) => {
+                const ip = printer.url.includes('//') ? printer.url.split('//')[1].split('/')[0] : printer.url;
+                setUpdating(prev => ({ ...prev, [printer.name]: true }));
+                
+                fetch(`/api/printers/retry?ip=${ip}`)
+                    .then(r => r.json())
+                    .then(result => {
+                        setPrinters(prev => prev.map(p => p.name === printer.name ? { ...p, cached: result } : p));
+                    })
+                    .finally(() => {
+                        setUpdating(prev => ({ ...prev, [printer.name]: false }));
+                    });
+            };
+
+            const handleUpdateUrl = (name, currentUrl) => {
+                const newUrl = prompt(`Editar URL para ${name}:`, currentUrl);
+                if (newUrl && newUrl !== currentUrl) {
+                    fetch('/api/printers/update-url', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, url: newUrl })
+                    }).then(r => r.json()).then(data => {
+                        if (data.success) {
+                            setPrinters(prev => prev.map(p => p.name === name ? { ...p, url: newUrl } : p));
+                        }
+                    });
+                }
+            };
+
+            return (
+                <div className="flex-1 flex flex-col overflow-hidden">
+                    <Header title="Monitoreo de Flota" />
+                    <main className="flex-1 p-8 overflow-y-auto custom-scrollbar">
+                        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden min-w-[1000px] transition-colors">
+                            <table className="w-full text-left">
+                                <thead className="bg-slate-50 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-700">
+                                    <tr className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                        <th className="px-6 py-4">Dispositivo</th>
+                                        <th className="px-6 py-4">IP</th>
+                                        <th className="px-6 py-4">Modelo</th>
+                                        <th className="px-6 py-4">Estado</th>
+                                        <th className="px-6 py-4 text-center">Páginas Totales</th>
+                                        <th className="px-6 py-4 text-center">B/N | Color</th>
+                                        <th className="px-6 py-4">Niveles de Tinta</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+                                    {printers.map(p => {
+                                        let displayIP = 'N/A';
+                                        if (p.url) {
+                                            displayIP = p.url.includes('//') ? p.url.split('//')[1].split('/')[0] : p.url;
+                                        }
+                                        const isUpdating = updating[p.name];
+                                        const currentData = p.cached || {};
+                                        const levels = currentData.inkLevels || [];
+                                        const isStale = currentData.isStale;
+                                        const totalPages = levels.find(l => l.startsWith('Pages:'))?.split(':')[1]?.trim() || '---';
+                                        const bwPages = levels.find(l => l.startsWith('BW Pages:'))?.split(':')[1]?.trim() || '0';
+                                        const colorPages = levels.find(l => l.startsWith('Color Pages:'))?.split(':')[1]?.trim() || '0';
+
+                                        return (
+                                            <tr key={p.name} className="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+                                                <td className="px-6 py-4 font-bold text-slate-700 dark:text-slate-200 text-sm whitespace-nowrap">
+                                                    <div className="flex items-center gap-3">
+                                                        {p.name}
+                                                        <button 
+                                                            onClick={() => handleForceUpdate(p)}
+                                                            className={`p-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-all ${isUpdating ? 'animate-spin text-sp-accent' : 'text-slate-300'}`}
+                                                            disabled={isUpdating}
+                                                        >
+                                                            <i data-lucide="refresh-cw" className="w-3 h-3"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <td className="px-6 py-4 font-mono text-xs text-slate-400 dark:text-slate-500">
+                                                    <div className="flex items-center gap-2 group">
+                                                        <a href={p.url} target="_blank" rel="noopener noreferrer" className="hover:text-sp-accent transition-colors">
+                                                            {displayIP}
+                                                        </a>
+                                                        <button 
+                                                            onClick={() => handleUpdateUrl(p.name, p.url)}
+                                                            className="opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-300 hover:text-sp-accent"
+                                                            title="Editar URL"
+                                                        >
+                                                            <i data-lucide="edit-2" className="w-3 h-3"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <td className="px-6 py-4 text-xs text-slate-500 dark:text-slate-400">{p.model}</td>
+                                                <td className="px-6 py-4">
+                                                    <div className="flex flex-col gap-1">
+                                                        <span className={`px-2 py-1 rounded text-[10px] font-bold w-fit ${currentData.status === 'online' ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400'}`}>
+                                                            {currentData.status || 'OFFLINE'}
+                                                        </span>
+                                                        {isStale && (
+                                                            <span className="flex items-center gap-1 text-[8px] font-bold text-amber-600 dark:text-amber-500 uppercase">
+                                                                <i data-lucide="clock" className="w-2 h-2"></i> Datos no actualizados
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                </td>
+                                                <td className="px-6 py-4 text-center">
+                                                    <div className="text-sm font-bold text-slate-700 dark:text-slate-200">{totalPages}</div>
+                                                </td>
+                                                <td className="px-6 py-4 text-center">
+                                                    <div className="flex flex-col items-center">
+                                                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">
+                                                            {bwPages} <span className="mx-1">|</span> <span className="text-accent">{colorPages}</span>
+                                                        </span>
+                                                        <div className="flex w-16 h-1 bg-slate-100 dark:bg-slate-700 rounded-full mt-1 overflow-hidden">
+                                                            <div className="h-full bg-slate-400" style={{width: (parseInt(bwPages)/(parseInt(totalPages)||1)*100)+'%'}}></div>
+                                                            <div className="h-full bg-accent" style={{width: (parseInt(colorPages)/(parseInt(totalPages)||1)*100)+'%'}}></div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td className="px-6 py-4">
+                                                    <div className="flex gap-1.5">
+                                                        {levels.filter(i=>/%/.test(i)).map((level, idx) => {
+                                                            const colorMatch = level.match(/(black|cyan|magenta|yellow|tricolor)/i);
+                                                            const pctMatch = level.match(/(\d+)%/);
+                                                            const colorName = colorMatch ? colorMatch[0].toLowerCase() : '';
+                                                            const pct = pctMatch ? pctMatch[1] : 0;
+                                                            const bgColor = /black/i.test(colorName) ? 'bg-black dark:bg-white' : /cyan/i.test(colorName) ? 'bg-cyan-500' : /magenta/i.test(colorName) ? 'bg-pink-500' : /yellow/i.test(colorName) ? 'bg-yellow-400' : 'bg-slate-400';
+                                                            return (
+                                                                <div key={idx} className="w-2 h-6 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-sm overflow-hidden relative" title={level}>
+                                                                    <div className={`absolute bottom-0 w-full ${bgColor}`} style={{height: pct + '%'}}></div>
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                        </div>
+                    </main>
+                </div>
+            );
+        };
+
+        const SuppliesView = () => {
+            const [inventory, setInventory] = useState({});
+            const [collapsed, setCollapsed] = useState({});
+            const [editingOffice, setEditingOffice] = useState(null);
+            const [editMode, setEditMode] = useState(false);
+
+            const loadInventory = () => {
+                fetch('/api/inventory').then(r => r.json()).then(setInventory);
+            };
+
+            useEffect(() => { loadInventory(); }, []);
+            useEffect(() => { if(window.lucide) window.lucide.createIcons(); });
+
+            const handleUpdateStock = (model, idx, amount) => {
+                const newData = { ...inventory };
+                const item = newData[model].supplies[idx];
+                item.currentStock = Math.max(0, parseInt(item.currentStock || 0) + amount);
+                updateModel(model, newData[model]);
+            };
+
+            const handleAddPrinter = () => {
+                const name = prompt("Nombre del nuevo modelo de impresora:");
+                if (name && !inventory[name]) {
+                    const newData = { ...inventory, [name]: { supplies: [], offices: "" } };
+                    setInventory(newData);
+                    updateModel(name, newData[name]);
+                } else if (inventory[name]) {
+                    alert("Esa impresora ya existe en el inventario.");
+                }
+            };
+
+            const handleAddSupply = (model) => {
+                const newData = { ...inventory };
+                newData[model].supplies.push({
+                    type: "Toner",
+                    reference: "N/A",
+                    color: "Black",
+                    minStock: 1,
+                    currentStock: 0
+                });
+                setInventory(newData);
+                updateModel(model, newData[model]);
+            };
+
+            const handleRemoveSupply = (model, idx) => {
+                if(confirm("¿Eliminar este insumo?")) {
+                    const newData = { ...inventory };
+                    newData[model].supplies.splice(idx, 1);
+                    setInventory(newData);
+                    updateModel(model, newData[model]);
+                }
+            };
+
+            const handleFieldChange = (model, idx, field, value) => {
+                const newData = { ...inventory };
+                newData[model].supplies[idx][field] = value;
+                setInventory(newData);
+            };
+
+            const handleSaveModelChanges = (model) => {
+                updateModel(model, inventory[model]);
+            };
+
+            const handleCopyReport = () => {
+                if (totalToBuy === 0) {
+                    alert("No hay insumos por comprar actualmente.");
+                    return;
+                }
+
+                // Generar versión HTML (Tabla con estilo)
+                let html = `
+                    <table style="border-collapse: collapse; width: 100%; font-family: sans-serif; border: 1px solid #e2e8f0;">
+                        <thead>
+                            <tr style="background-color: #f8fafc; text-align: left;">
+                                <th style="padding: 12px; border: 1px solid #e2e8f0;">CANT.</th>
+                                <th style="padding: 12px; border: 1px solid #e2e8f0;">MODELO</th>
+                                <th style="padding: 12px; border: 1px solid #e2e8f0;">INSUMO</th>
+                                <th style="padding: 12px; border: 1px solid #e2e8f0;">REFERENCIA</th>
+                                <th style="padding: 12px; border: 1px solid #e2e8f0;">COLOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                let plainText = "RESUMEN DE SOLICITUD DE COMPRA\n\nCANT | MODELO | INSUMO | REFERENCIA | COLOR\n";
+                
+                Object.entries(purchaseRequest).forEach(([model, items]) => {
+                    items.forEach(item => {
+                        html += `
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: bold;">${item.toBuy}</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">${model}</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">${item.type}</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0; font-family: monospace;">${item.reference}</td>
+                                <td style="padding: 10px; border: 1px solid #e2e8f0;">${item.color}</td>
+                            </tr>
+                        `;
+                        plainText += `${item.toBuy} | ${model} | ${item.type} | ${item.reference} | ${item.color}\n`;
+                    });
+                });
+
+                html += "</tbody></table>";
+
+                const typeHtml = "text/html";
+                const typePlain = "text/plain";
+                const blobHtml = new Blob([html], { type: typeHtml });
+                const blobPlain = new Blob([plainText], { type: typePlain });
+                const data = [new ClipboardItem({ [typeHtml]: blobHtml, [typePlain]: blobPlain })];
+
+                navigator.clipboard.write(data).then(() => {
+                    alert("Reporte copiado con formato de TABLA. Ya puedes pegarlo en tu correo.");
+                }).catch(err => {
+                    console.error("Error al copiar:", err);
+                    // Fallback a texto plano si falla ClipboardItem
+                    navigator.clipboard.writeText(plainText);
+                    alert("Reporte copiado como texto plano (el formato de tabla no fue soportado por el navegador).");
+                });
+            };
+
+            const updateModel = (model, data) => {
+                fetch('/api/inventory/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ model, ...data })
+                }).then(loadInventory);
+            };
+
+            const toggleCollapse = id => setCollapsed(prev => ({ ...prev, [id]: !prev[id] }));
+            const toggleAll = (collapse) => {
+                const all = {};
+                Object.keys(inventory).forEach(k => all[k] = collapse);
+                setCollapsed(all);
+            };
+
+            const purchaseRequest = useMemo(() => {
+                const grouped = {};
+                Object.entries(inventory).forEach(([model, data]) => {
+                    data.supplies.forEach(s => {
+                        const current = parseInt(s.currentStock || 0);
+                        const min = parseInt(s.minStock || 0);
+                        if (current < min) {
+                            if (!grouped[model]) grouped[model] = [];
+                            grouped[model].push({
+                                ...s,
+                                toBuy: min - current
+                            });
+                        }
+                    });
+                });
+                return grouped;
+            }, [inventory]);
+
+            const totalToBuy = Object.values(purchaseRequest).reduce((acc, items) => acc + items.length, 0);
+
+            return (
+                <div className="flex-1 flex flex-col overflow-hidden">
+                    <Header title="Inventario de Insumos">
+                        <div className="flex items-center gap-4">
+                             <div className="flex bg-slate-100 dark:bg-slate-700 p-1 rounded-lg mr-4">
+                                <button 
+                                    onClick={() => setEditMode(false)} 
+                                    className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-all ${!editMode ? 'bg-white dark:bg-slate-600 shadow-sm text-slate-800 dark:text-white' : 'text-slate-400'}`}
+                                >
+                                    OPERACIÓN
+                                </button>
+                                <button 
+                                    onClick={() => setEditMode(true)} 
+                                    className={`px-3 py-1.5 text-[10px] font-bold rounded-md transition-all ${editMode ? 'bg-white dark:bg-slate-600 shadow-sm text-slate-800 dark:text-white' : 'text-slate-400'}`}
+                                >
+                                    EDICIÓN
+                                </button>
+                             </div>
+                             <button onClick={handleAddPrinter} className="text-[10px] font-bold bg-accent text-slate-900 px-4 py-2 rounded-lg transition-all uppercase flex items-center gap-2 hover:scale-105">
+                                <i data-lucide="plus" className="w-3"></i> Nueva Impresora
+                             </button>
+                             <div className="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+                             <button onClick={() => toggleAll(false)} className="text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-2 rounded-lg transition-all uppercase">Expandir</button>
+                             <button onClick={() => toggleAll(true)} className="text-[10px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-2 rounded-lg transition-all uppercase">Colapsar</button>
+                        </div>
+                    </Header>
+                    <main className="flex-1 p-8 overflow-y-auto custom-scrollbar space-y-6">
+                        {Object.entries(inventory).map(([model, data]) => (
+                            <div key={model} className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden transition-colors">
+                                <div className="px-6 py-4 bg-slate-50 dark:bg-slate-900/30 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between cursor-pointer hover:bg-slate-100/50 dark:hover:bg-slate-700/50 transition-all" onClick={() => toggleCollapse(model)}>
+                                    <div className="flex items-center gap-4">
+                                        <div className={`p-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-400 transition-transform ${collapsed[model] ? '-rotate-90' : ''}`}>
+                                            <i data-lucide="chevron-down" className="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <h3 className="font-bold text-slate-800 dark:text-slate-100 leading-none">{model}</h3>
+                                            <div className="flex items-center gap-2 mt-1.5">
+                                                <i data-lucide="map-pin" className="w-3 h-3 text-slate-400"></i>
+                                                {editingOffice === model ? (
+                                                    <input 
+                                                        autoFocus
+                                                        className="text-[11px] border-b border-slate-300 dark:border-slate-600 outline-none bg-transparent dark:text-slate-300"
+                                                        value={data.offices}
+                                                        onClick={e => e.stopPropagation()}
+                                                        onChange={e => setInventory({...inventory, [model]: {...data, offices: e.target.value}})}
+                                                        onBlur={() => { setEditingOffice(null); updateModel(model, data); }}
+                                                    />
+                                                ) : (
+                                                    <span 
+                                                        className="text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
+                                                        onClick={e => { e.stopPropagation(); setEditingOffice(model); }}
+                                                    >
+                                                        {data.offices || "Sin ubicación (Clic para editar)"}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                        <span>{data.supplies.length} items</span>
+                                    </div>
+                                </div>
+                                {!collapsed[model] && (
+                                    <div className="overflow-x-auto">
+                                        <table className="w-full text-left">
+                                            <thead className="bg-slate-50/50 dark:bg-slate-900/20 border-b border-slate-200 dark:border-slate-700">
+                                                <tr className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+                                                    <th className="px-6 py-3">Tipo / Referencia</th>
+                                                    <th className="px-6 py-3">Color</th>
+                                                    <th className="px-6 py-3 text-center">Mínimo</th>
+                                                    <th className="px-6 py-3 text-center">Actual</th>
+                                                    <th className="px-6 py-3">Estado</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+                                                {data.supplies.map((s, idx) => {
+                                                    const isCritical = parseInt(s.currentStock) === 0;
+                                                    const isLow = parseInt(s.currentStock) <= parseInt(s.minStock);
+                                                    return (
+                                                        <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-700/20 transition-colors">
+                                                            <td className="px-6 py-4">
+                                                                {editMode ? (
+                                                                    <div className="space-y-2">
+                                                                        <select 
+                                                                            className="w-full text-xs bg-transparent border-b border-slate-200 dark:border-slate-600 dark:text-slate-200"
+                                                                            value={s.type}
+                                                                            onChange={e => handleFieldChange(model, idx, 'type', e.target.value)}
+                                                                        >
+                                                                            <option value="Toner">Toner</option>
+                                                                            <option value="Cartucho">Cartucho</option>
+                                                                            <option value="Botella de tinta">Botella de tinta</option>
+                                                                            <option value="Cabezal de Impresión">Cabezal de Impresión</option>
+                                                                            <option value="Unidad Imagen">Unidad Imagen</option>
+                                                                            <option value="Mantenimiento">Mantenimiento</option>
+                                                                        </select>
+                                                                        <input 
+                                                                            className="w-full text-[10px] font-mono bg-transparent border-b border-slate-200 dark:border-slate-600 text-slate-400"
+                                                                            value={s.reference}
+                                                                            onChange={e => handleFieldChange(model, idx, 'reference', e.target.value)}
+                                                                            placeholder="Referencia..."
+                                                                        />
+                                                                    </div>
+                                                                ) : (
+                                                                    <div>
+                                                                        <div className="font-bold text-slate-700 dark:text-slate-200 text-sm">{s.type}</div>
+                                                                        <div className="text-[10px] text-slate-400 font-mono">{s.reference}</div>
+                                                                    </div>
+                                                                )}
+                                                            </td>
+                                                            <td className="px-6 py-4">
+                                                                <div className="flex items-center gap-2">
+                                                                    {editMode ? (
+                                                                        <input 
+                                                                            className="w-20 text-xs bg-transparent border-b border-slate-200 dark:border-slate-600 dark:text-slate-200"
+                                                                            value={s.color}
+                                                                            onChange={e => handleFieldChange(model, idx, 'color', e.target.value)}
+                                                                        />
+                                                                    ) : (
+                                                                        <>
+                                                                            <div className={`w-2 h-2 rounded-full ${/negro|black/i.test(s.color) ? 'bg-black dark:bg-white' : /cian|cyan/i.test(s.color) ? 'bg-cyan-500' : /magenta/i.test(s.color) ? 'bg-pink-500' : /amarillo|yellow/i.test(s.color) ? 'bg-yellow-400' : 'bg-slate-300'}`}></div>
+                                                                            <span className="text-xs text-slate-600 dark:text-slate-300 capitalize">{s.color}</span>
+                                                                        </>
+                                                                    )}
+                                                                </div>
+                                                            </td>
+                                                            <td className="px-6 py-4 text-center">
+                                                                {editMode ? (
+                                                                    <input 
+                                                                        type="number"
+                                                                        className="w-12 text-center text-sm font-bold bg-slate-100 dark:bg-slate-700 rounded py-1 dark:text-white"
+                                                                        value={s.minStock}
+                                                                        onChange={e => handleFieldChange(model, idx, 'minStock', e.target.value)}
+                                                                    />
+                                                                ) : (
+                                                                    <span className="font-bold text-slate-400 text-sm">{s.minStock}</span>
+                                                                )}
+                                                            </td>
+                                                            <td className="px-6 py-4">
+                                                                <div className="flex items-center justify-center gap-3">
+                                                                    <button onClick={() => handleUpdateStock(model, idx, -1)} className="w-6 h-6 rounded bg-slate-100 dark:bg-slate-700 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300">-</button>
+                                                                    {editMode ? (
+                                                                        <input 
+                                                                            type="number"
+                                                                            className="w-12 text-center text-sm font-bold bg-white dark:bg-slate-600 rounded py-1 dark:text-white border border-slate-200 dark:border-slate-500"
+                                                                            value={s.currentStock}
+                                                                            onChange={e => handleFieldChange(model, idx, 'currentStock', e.target.value)}
+                                                                        />
+                                                                    ) : (
+                                                                        <span className={`w-8 text-center font-bold text-sm ${isCritical ? 'text-red-600 dark:text-red-400' : isLow ? 'text-amber-600 dark:text-amber-400' : 'text-slate-800 dark:text-slate-200'}`}>{s.currentStock}</span>
+                                                                    )}
+                                                                    <button onClick={() => handleUpdateStock(model, idx, 1)} className="w-6 h-6 rounded bg-slate-100 dark:bg-slate-700 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300">+</button>
+                                                                </div>
+                                                            </td>
+                                                            <td className="px-6 py-4">
+                                                                {editMode ? (
+                                                                    <div className="flex gap-2">
+                                                                        <button onClick={() => handleSaveModelChanges(model)} className="p-2 text-green-600 hover:bg-green-50 rounded" title="Guardar cambios"><i data-lucide="check" className="w-4"></i></button>
+                                                                        <button onClick={() => handleRemoveSupply(model, idx)} className="p-2 text-red-600 hover:bg-red-50 rounded" title="Eliminar"><i data-lucide="trash-2" className="w-4"></i></button>
+                                                                    </div>
+                                                                ) : (
+                                                                    isCritical ? (
+                                                                        <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400 font-bold text-[10px] uppercase">
+                                                                            <i data-lucide="alert-octagon" className="w-3 h-3"></i> Agotado
+                                                                        </span>
+                                                                    ) : isLow ? (
+                                                                        <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold text-[10px] uppercase">
+                                                                            <i data-lucide="alert-triangle" className="w-3 h-3"></i> Bajo
+                                                                        </span>
+                                                                    ) : (
+                                                                        <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400 font-bold text-[10px] uppercase">
+                                                                            <i data-lucide="check-circle" className="w-3 h-3"></i> Okey
+                                                                        </span>
+                                                                    )
+                                                                )}
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                        {editMode && (
+                                            <div className="p-4 bg-slate-50 dark:bg-slate-900/10 border-t border-slate-200 dark:border-slate-700 text-center">
+                                                <button onClick={() => handleAddSupply(model)} className="text-[10px] font-bold text-accent hover:text-accent/80 flex items-center gap-2 mx-auto uppercase">
+                                                    <i data-lucide="plus-circle" className="w-4 h-4"></i> Añadir Insumo a {model}
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+
+                        {/* Purchase Request Summary */}
+                        <div className="mt-12 bg-slate-900 rounded-2xl p-8 text-white shadow-2xl relative overflow-hidden mb-10">
+                            <div className="absolute top-0 right-0 p-8 opacity-10">
+                                <i data-lucide="shopping-cart" className="w-32 h-32"></i>
+                            </div>
+                            <div className="flex items-center justify-between mb-8">
+                                <div>
+                                    <h3 className="text-xl font-bold text-accent">Resumen de Solicitud de Compra</h3>
+                                    <p className="text-slate-400 text-sm mt-1">Items que requieren reposición inmediata.</p>
+                                </div>
+                                <div className="flex items-center gap-6">
+                                    <button 
+                                        onClick={handleCopyReport}
+                                        className="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all border border-white/10"
+                                    >
+                                        <i data-lucide="copy" className="w-4 h-4"></i> Copiar Reporte
+                                    </button>
+                                    <div className="text-right">
+                                        <div className="text-3xl font-bold">{totalToBuy}</div>
+                                        <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Modelos afectados</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div className="space-y-4">
+                                {Object.entries(purchaseRequest).map(([model, items]) => (
+                                    <div key={model} className="bg-white/5 rounded-xl border border-white/10 overflow-hidden">
+                                        <div className="px-6 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between">
+                                            <span className="text-xs font-bold text-accent uppercase tracking-wider">{model}</span>
+                                            <span className="text-[10px] bg-white/10 px-2 py-1 rounded text-slate-400">{items.length} faltando</span>
+                                        </div>
+                                        <table className="w-full text-left">
+                                            <thead className="bg-white/2 border-b border-white/10">
+                                                <tr className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
+                                                    <th className="px-6 py-3">Insumo / Referencia</th>
+                                                    <th className="px-6 py-3">Color</th>
+                                                    <th className="px-6 py-3 text-center">Actual</th>
+                                                    <th className="px-6 py-3 text-center">Mínimo</th>
+                                                    <th className="px-6 py-3 text-right">A Comprar</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-white/5">
+                                                {items.map((item, idx) => (
+                                                    <tr key={idx} className="hover:bg-white/2 transition-colors">
+                                                        <td className="px-6 py-3">
+                                                            <div className="text-sm font-medium">{item.type}</div>
+                                                            <div className="text-[10px] text-slate-500 font-mono italic">{item.reference}</div>
+                                                        </td>
+                                                        <td className="px-6 py-3">
+                                                            <div className="flex items-center gap-2">
+                                                                <div className={`w-2 h-2 rounded-full ${/negro|black/i.test(item.color) ? 'bg-white' : /cian|cyan/i.test(item.color) ? 'bg-cyan-400' : /magenta/i.test(item.color) ? 'bg-pink-400' : /amarillo|yellow/i.test(item.color) ? 'bg-yellow-400' : 'bg-slate-400'}`}></div>
+                                                                <span className="text-xs text-slate-300">{item.color}</span>
+                                                            </div>
+                                                        </td>
+                                                        <td className="px-6 py-3 text-center text-red-300 font-bold text-sm">{item.currentStock}</td>
+                                                        <td className="px-6 py-3 text-center text-slate-500 text-sm">{item.minStock}</td>
+                                                        <td className="px-6 py-3 text-right">
+                                                            <span className="bg-accent/20 text-accent border border-accent/30 px-3 py-1 rounded-full text-xs font-bold">
+                                                                + {item.toBuy} unidades
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                ))}
+                                {totalToBuy === 0 && (
+                                    <div className="text-center py-12 text-slate-500 bg-white/5 rounded-xl border border-dashed border-white/10">
+                                        <i data-lucide="check-circle" className="w-8 h-8 mx-auto mb-3 opacity-20"></i>
+                                        <p className="text-sm">Todo el inventario está por encima del nivel mínimo.</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const App = () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const [activeTab, setActiveTab ] = useState(urlParams.get('tab') || 'dashboard');
+            
+            return (
+                <div className="flex w-full h-full overflow-hidden">
+                    <Sidebar activeTab={activeTab} setTab={setActiveTab} />
+                    {activeTab === 'dashboard' ? <DashboardView /> : <SuppliesView />}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+    <script src="http://10.10.5.189:3000/auto-rotate.js"></script>
+</body>
+</html>

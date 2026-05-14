@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Analyzer | NOC Console</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="http://10.10.5.189:3000/master-design.css">
+    
+    <script>
+      // Sync theme from URL or localStorage
+      const urlParams = new URLSearchParams(window.location.search);
+      const themeParam = urlParams.get('theme');
+      if (themeParam) {
+          localStorage.setItem('theme', themeParam);
+      }
+      
+      const initialTheme = localStorage.getItem('theme') || 'dark';
+      if (initialTheme !== 'light') {
+          document.documentElement.classList.add('dark');
+      }
+
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'bg-main': 'var(--bg-main)',
+              'bg-card': 'var(--bg-card)',
+              'accent': 'var(--accent)',
+            },
+            fontFamily: {
+              sans: ['Outfit', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="screen-protect">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+    <script src="http://10.10.5.189:3000/auto-rotate.js"></script>
+  </body>
+</html>

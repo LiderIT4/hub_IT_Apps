@@ -1,0 +1,43 @@
+#
+# DHCP Server Configuration file.
+#   see /usr/share/doc/dhcp*/dhcpd.conf.sample
+#   see 'man 5 dhcpd.conf'
+#
+ddns-update-style interim;
+ignore client-updates;
+authoritative;
+default-lease-time 900;
+max-lease-time 7200;
+option ip-forwarding off;
+option domain-name "supresencia.com";
+option ntp-servers 10.10.1.21;
+
+subnet 172.16.17.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name-servers 10.10.1.6;
+  option domain-name "supresencia";
+  option routers 172.16.17.1;
+  option broadcast-address 172.16.17.255;
+  default-lease-time 600;
+  max-lease-time 7200;
+
+
+### STATIC DHCP ####
+
+host iPad_Tecnologia {
+  hardware ethernet B8:FF:61:70:E2:C5;
+  fixed-address 172.16.17.42;
+}
+
+
+host android {
+  hardware ethernet 88:32:9B:21:08:48;
+  fixed-address 172.16.18.41;
+}
+
+####################
+
+
+# End of "subnet" caluse
+}
+

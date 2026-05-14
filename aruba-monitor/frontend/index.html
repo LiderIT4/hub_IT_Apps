@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aruba Monitor | NOC Dashboard</title>
+    <link rel="stylesheet" href="http://10.10.5.189:3000/master-design.css">
+    <script>
+      // Sync theme from URL or localStorage
+      const urlParams = new URLSearchParams(window.location.search);
+      const themeParam = urlParams.get('theme');
+      if (themeParam) {
+          localStorage.setItem('theme', themeParam);
+      }
+      
+      const initialTheme = localStorage.getItem('theme') || 'dark';
+      if (initialTheme !== 'light') {
+          document.documentElement.classList.add('dark');
+      } else {
+          document.documentElement.classList.remove('dark');
+      }
+    </script>
+  </head>
+  <body class="screen-protect">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script src="http://10.10.5.189:3000/auto-rotate.js"></script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  # Database Centralized
+  db:
+    image: postgres:15-alpine
+    container_name: it-central-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: it_audit
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Control Hub (Unified Entry Point)
+  hub:
+    build: 
+      context: ./hub
+      dockerfile: Dockerfile
+    container_name: it-central-hub
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+
+  # IP Analyzer Backend
+  api-ip:
+    build:
+      context: ./ip-segment-analyzer
+      dockerfile: Dockerfile.backend
+    container_name: it-central-api-ip
+    ports:
+      - "3001:3001"
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/it_audit
+    depends_on:
+      - db
+
+  # Printers Monitoring
+  printers:
+    build:
+      context: ./inklevel-dashboard-copy
+      dockerfile: Dockerfile
+    container_name: it-central-printers
+    ports:
+      - "8000:8000"
+
+  # StockIT IA Scanner
+  stock-it:
+    build:
+      context: ./stock-it
+      dockerfile: Dockerfile
+    container_name: it-central-stockit
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./stock-it/credentials.json:/app/stock-it/credentials.json
+
+  # Reverse Proxy (Nginx + SSL)
+  proxy:
+    image: nginx:alpine
+    container_name: it-central-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - hub
+      - printers
+      - stock-it
+
+volumes:
+  postgres_data:

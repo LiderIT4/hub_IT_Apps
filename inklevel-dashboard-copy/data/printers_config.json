@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Producción Piso 3",
+    "url": "http://172.16.17.5/info_suppliesStatus.html?tab=Status&menu=SupplyStatus",
+    "model": "cp2025"
+  },
+  {
+    "name": "Radio",
+    "url": "http://172.16.117.127/#hId-pgUsageReport",
+    "model": "hp4720"
+  },
+  {
+    "name": "Eventos Gerizim",
+    "url": "http://172.16.111.127/#hId-pgUsageReport",
+    "model": "hp4720"
+  },
+  {
+    "name": "Factura Electrónica",
+    "url": "http://172.16.111.25/#hId-pgUsageReport",
+    "model": "hp4720"
+  },
+  {
+    "name": "Estudio Grabación",
+    "url": "http://172.16.17.40/SSI/supply_status.htm",
+    "model": "hp_m1212nf"
+  },
+  {
+    "name": "Mantenimiento",
+    "url": "https://172.16.111.110/#hId-pgUsageReport",
+    "model": "hp477dw"
+  },
+  {
+    "name": "SPP",
+    "url": "https://172.16.111.2/#hId-pgUsageReport",
+    "model": "hp477dw"
+  },
+  {
+    "name": "Financiera",
+    "url": "https://172.16.11.41/#hId-pgUsageReport",
+    "model": "hp477dw"
+  },
+  {
+    "name": "Pastor",
+    "url": "https://172.16.11.231/#hId-pgUsageReport",
+    "model": "hp477dw"
+  },
+  {
+    "name": "Cooperativa",
+    "url": "https://172.16.11.172/#hId-pgUsageReport",
+    "model": "hp477dw"
+  },
+  {
+    "name": "Bodega Coffee",
+    "url": "http://172.16.113.14/#hId-pgBizUsageReport",
+    "model": "hpSmartTank510"
+  },
+  {
+    "name": "Cocina piso 7",
+    "url": "http://172.16.111.59/#hId-pgBizUsageReport",
+    "model": "hpSmartTank510"
+  },
+  {
+    "name": "Konica",
+    "url": "http://172.16.17.45/wcd/top.xml",
+    "model": "konica"
+  },
+  {
+    "name": "Toshiba Administrativa",
+    "url": "http://172.16.11.48",
+    "model": "toshiba"
+  },
+  {
+    "name": "Toshiba Piso 5",
+    "url": "http://172.16.11.215",
+    "model": "toshiba"
+  },
+  {
+    "name": "Toshiba Piso 6",
+    "url": "http://172.16.11.169",
+    "model": "toshiba"
+  }
+]

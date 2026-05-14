@@ -1,0 +1,22 @@
+{
+  "name": "it-support-central",
+  "version": "1.0.0",
+  "description": "Central de Soporte IT Unified Portal",
+  "main": "hub/server.js",
+  "scripts": {
+    "start:printers": "cd inklevel-dashboard-copy && node server.js",
+    "start:ips-backend": "cd ip-segment-analyzer && node server.js",
+    "start:ips-frontend": "cd ip-segment-analyzer && npx vite --host 0.0.0.0 --clearScreen false",
+    "start:stock-it": "python stock-it/app.py",
+    "start:stock-it-ia": "python -m streamlit run stock-it/ia_scanner.py --server.port 8501 --server.headless true --browser.gatherUsageStats false",
+    "start:hub": "node hub/server.js",
+    "start:aruba": "cd aruba-monitor/backend && node app.js",
+    "start": "concurrently --kill-others --prefix \"[{name}]\" --names \"Printers,IP-Back,IP-Front,StockIT,IA-Scanner,HUB,Aruba\" --prefix-colors \"blue,green,magenta,yellow,red,cyan,white\" \"npm run start:printers\" \"npm run start:ips-backend\" \"npm run start:ips-frontend\" \"npm run start:stock-it\" \"npm run start:stock-it-ia\" \"npm run start:hub\" \"npm run start:aruba\""
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "express": "^4.22.1",
+    "http-proxy-middleware": "^3.0.5"
+  },
+  "type": "commonjs"
+}

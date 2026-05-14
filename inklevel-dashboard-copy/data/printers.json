@@ -1,0 +1,255 @@
+{
+  "Pastor": {
+    "timestamp": "2026-05-14T15:51:21.558Z",
+    "name": "Pastor",
+    "ip": "172.16.11.231",
+    "status": "online",
+    "inkLevels": [
+      "cyan: 55%",
+      "magenta: 43%",
+      "yellow: 81%",
+      "black: 43%",
+      "Pages: 25229",
+      "BW Pages: 19028",
+      "Color Pages: 6146"
+    ],
+    "isStale": false
+  },
+  "SPP": {
+    "timestamp": "2026-05-14T15:46:09.276Z",
+    "name": "SPP",
+    "ip": "172.16.111.2",
+    "status": "online",
+    "inkLevels": [
+      "cyan: 98%",
+      "magenta: 26%",
+      "yellow: 71%",
+      "black: 63%",
+      "Pages: 52100",
+      "BW Pages: 50940",
+      "Color Pages: 1143"
+    ],
+    "isStale": false
+  },
+  "Mantenimiento": {
+    "timestamp": "2026-05-14T15:45:34.512Z",
+    "name": "Mantenimiento",
+    "ip": "172.16.111.110",
+    "status": "online",
+    "inkLevels": [
+      "cyan: 22%",
+      "magenta: 9%",
+      "yellow: 17%",
+      "black: 46%",
+      "Pages: 62330",
+      "BW Pages: 55603",
+      "Color Pages: 6715"
+    ],
+    "isStale": false
+  },
+  "Cooperativa": {
+    "timestamp": "2026-05-14T16:03:00.449Z",
+    "name": "Cooperativa",
+    "ip": "172.16.11.172",
+    "status": "online",
+    "inkLevels": [
+      "cyan: 71%",
+      "magenta: 63%",
+      "yellow: 89%",
+      "black: 21%",
+      "Pages: 83320",
+      "BW Pages: 70665",
+      "Color Pages: 12651"
+    ],
+    "isStale": false
+  },
+  "Radio": {
+    "timestamp": "2026-05-14T15:43:47.918Z",
+    "name": "Radio",
+    "ip": "172.16.117.127",
+    "status": "online",
+    "inkLevels": [
+      "color: 0%",
+      "black: 40%",
+      "Pages: 22076",
+      "BW Pages: 8028",
+      "Color Pages: 14048"
+    ],
+    "isStale": false
+  },
+  "Eventos Gerizim": {
+    "timestamp": "2026-05-14T15:46:12.192Z",
+    "name": "Eventos Gerizim",
+    "ip": "172.16.111.127",
+    "status": "online",
+    "inkLevels": [
+      "color: 10%",
+      "black: 30%",
+      "Pages: 17679",
+      "BW Pages: 12628",
+      "Color Pages: 5051"
+    ],
+    "isStale": false
+  },
+  "Estudio Grabación": {
+    "timestamp": "2026-05-13T21:44:53.454Z",
+    "name": "Estudio Grabación",
+    "ip": "172.16.17.40",
+    "status": "online",
+    "inkLevels": [
+      "black: 0%",
+      "Pages: 11165",
+      "BW Pages: 1395",
+      "Supply Pages: 1395",
+      "WebSupplyPages: 1395"
+    ],
+    "isStale": false
+  },
+  "Bodega Coffee": {
+    "timestamp": "2026-05-14T15:50:57.123Z",
+    "name": "Bodega Coffee",
+    "ip": "172.16.113.14",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 100%",
+      "magenta: 100%",
+      "cyan: 100%",
+      "black: 100%",
+      "Pages: 27246",
+      "BW Pages: 22770",
+      "Color Pages: 4441"
+    ],
+    "isStale": false
+  },
+  "Producción Piso 3": {
+    "timestamp": "2026-05-14T15:41:06.575Z",
+    "name": "Producción Piso 3",
+    "ip": "172.16.17.5",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 26%",
+      "magenta: 22%",
+      "cyan: 32%",
+      "black: 61%",
+      "BW Pages: 1617",
+      "Color Pages: 837",
+      "Pages: 25959",
+      "Estimated Total: 2454"
+    ],
+    "isStale": false
+  },
+  "Konica": {
+    "timestamp": "2026-04-16T14:09:19.369Z",
+    "name": "Konica",
+    "ip": "172.16.17.45",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 74%",
+      "magenta: 65%",
+      "cyan: 51%",
+      "black: 15%",
+      "BW Pages: 172892",
+      "Color Pages: 1276893",
+      "Pages: 1449785",
+      "Estimated Total: 1449785"
+    ]
+  },
+  "Cocina piso 7": {
+    "timestamp": "2026-05-14T15:54:41.945Z",
+    "name": "Cocina piso 7",
+    "ip": "172.16.111.59",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 100%",
+      "magenta: 100%",
+      "cyan: 100%",
+      "black: 100%"
+    ],
+    "isStale": false
+  },
+  "Factura Electrónica": {
+    "timestamp": "2026-05-14T15:49:18.879Z",
+    "name": "Factura Electrónica",
+    "ip": "172.16.111.25",
+    "status": "online",
+    "inkLevels": [
+      "color: 40%",
+      "black: 60%",
+      "Pages: 18443",
+      "BW Pages: 12059",
+      "Color Pages: 6384"
+    ],
+    "isStale": false
+  },
+  "Toshiba Administrativa": {
+    "timestamp": "2026-05-14T15:56:51.966Z",
+    "name": "Toshiba Administrativa",
+    "ip": "172.16.11.48",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 80%",
+      "magenta: 74%",
+      "cyan: 91%",
+      "black: 85%",
+      "Pages: 195278"
+    ],
+    "isStale": false
+  },
+  "Toshiba Piso 5": {
+    "timestamp": "2026-05-14T15:56:36.385Z",
+    "name": "Toshiba Piso 5",
+    "ip": "172.16.11.215",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 50%",
+      "magenta: 89%",
+      "cyan: 49%",
+      "black: 37%",
+      "Pages: 258408"
+    ],
+    "isStale": false
+  },
+  "Toshiba Piso 6": {
+    "timestamp": "2026-05-14T15:57:01.972Z",
+    "name": "Toshiba Piso 6",
+    "ip": "172.16.11.169",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 76%",
+      "magenta: 72%",
+      "cyan: 47%",
+      "black: 73%",
+      "Pages: 56857"
+    ],
+    "isStale": false
+  },
+  "Financiera": {
+    "timestamp": "2026-05-14T15:47:08.622Z",
+    "name": "Financiera",
+    "ip": "172.16.11.41",
+    "status": "online",
+    "inkLevels": [
+      "Pages: 82941",
+      "BW Pages: 79679",
+      "Color Pages: 3159",
+      "cyan: 87%",
+      "magenta: 50%",
+      "yellow: 96%",
+      "black: 51%"
+    ],
+    "isStale": false
+  },
+  "Fuente Encuentros Piso 7": {
+    "timestamp": "2026-05-03T16:51:51.594Z",
+    "name": "Fuente Encuentros Piso 7",
+    "ip": "172.16.111.59",
+    "status": "online",
+    "inkLevels": [
+      "yellow: 100%",
+      "magenta: 100%",
+      "cyan: 100%",
+      "black: 100%"
+    ],
+    "isStale": false
+  }
+}

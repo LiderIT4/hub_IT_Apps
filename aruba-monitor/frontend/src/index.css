@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: var(--accent);
+  --color-sidebar-bg: var(--bg-sidebar);
+  --color-primary-light: var(--primary-light);
+  --font-outfit: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply font-outfit antialiased transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* These now extend/use the master variables */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200;
+    color: var(--text-muted);
+  }
+  
+  .sidebar-link:hover {
+    background-color: var(--primary-light);
+    color: white;
+  }
+  
+  .sidebar-link.active {
+    background-color: rgba(251, 191, 36, 0.1);
+    color: var(--accent);
+    @apply font-semibold;
+  }
+}

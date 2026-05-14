@@ -1,0 +1,290 @@
+#
+# DHCP Server Configuration file.
+#   see /usr/share/doc/dhcp*/dhcpd.conf.sample
+#   see 'man 5 dhcpd.conf'
+#
+authoritative;                 
+ddns-updates off;        
+log-facility local7;         
+default-lease-time 7200;    
+max-lease-time 14400;       
+option domain-name-servers 10.10.1.6; 
+option ntp-servers 10.10.1.21;
+
+
+shared-network red_ELSP {
+subnet 10.10.1.0 netmask 255.255.255.0 {
+}
+
+#### ->> POOL STAFF ####
+
+subnet 172.16.11.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name "supresencia";
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 172.16.11.255;
+  option routers 172.16.11.1;
+
+
+### STATIC DHCP ####
+
+#host iPad_Tecnologia {
+#  hardware ethernet B8:FF:61:70:E2:C5;
+#  fixed-address 172.16.17.142;
+#}
+
+
+host Adriana_Virviezcas {hardware ethernet F4:B7:E2:96:62:93; fixed-address 172.16.11.10; }
+host Alex_torres {hardware ethernet D4:BE:D9:DA:B7:53; fixed-address 172.16.11.11; }
+host AlonsoBetancour {hardware ethernet A4:1F:72:4E:BC:C6; fixed-address 172.16.11.12; }
+host Andres_Fajardo {hardware ethernet A4:1F:72:4E:C6:D7; fixed-address 172.16.11.13; }
+host Andres_Vargas {hardware ethernet D0:67:E5:04:40:86; fixed-address 172.16.11.14; }
+host angela_cepeda {hardware ethernet D0:67:E5:04:3F:F9; fixed-address 172.16.11.15; }
+host Angela_Escobar {hardware ethernet A4:1F:72:4E:C3:92; fixed-address 172.16.11.16; }
+host BETO_mini_acer {hardware ethernet 78:92:9C:62:BD:1C; fixed-address 172.16.11.17; }
+host Christina_Tapia {hardware ethernet A4:1F:72:4D:C4:F9; fixed-address 172.16.11.18; }
+host Cindy_Villabon {hardware ethernet A4:1F:72:4E:C3:6B; fixed-address 172.16.11.20; }
+host Coquita_Garcia {hardware ethernet D4:BE:D9:DA:B4:0B; fixed-address 172.16.11.21; }
+host DavidCasallas {hardware ethernet A4:1F:72:4E:C2:D3; fixed-address 172.16.11.22; }
+host Diana_Tapias {hardware ethernet 00:26:08:f3:f5:72; fixed-address 172.16.11.23; }
+host diana_trujillo {hardware ethernet 00:19:d1:a2:7b:f5; fixed-address 172.16.11.24; }
+host Geraldine_Martinez {hardware ethernet F4:B7:E2:96:2C:F7; fixed-address 172.16.11.25; }
+host Giovany_Gonzales {hardware ethernet A4:1F:72:4D:C7:A0; fixed-address 172.16.11.26; }
+host gissellquiceno {hardware ethernet A4:1F:72:4E:C2:DF; fixed-address 172.16.11.27; }
+host Janeth_Zota {hardware ethernet A4:1F:72:4E:C3:5F; fixed-address 172.16.11.28; }
+host Kendys_Florez {hardware ethernet 00:26:08:f4:1d:38; fixed-address 172.16.11.29; }
+host Lady_Sanchez {hardware ethernet 00:26:bb:0f:26:dc; fixed-address 172.16.11.30; }
+host Liliana_Chacon {hardware ethernet F0:4D:A2:F1:37:70; fixed-address 172.16.11.31; }
+host Lina_Rueda {hardware ethernet A4:1F:72:4E:50:E8; fixed-address 172.16.11.32; }
+host Lorena_Fajardo {hardware ethernet A4:1F:72:4E:4B:9E; fixed-address 172.16.11.33; }
+host LorenaCaicedo {hardware ethernet A4:1F:72:4D:CB:8C; fixed-address 172.16.11.34; }
+host Luz_Rivas {hardware ethernet F4:B7:E2:96:30:AF; fixed-address 172.16.11.35; }
+host Luz_Rubio {hardware ethernet 48:5d:60:7e:58:75; fixed-address 172.16.11.36; }
+host Marcela_Rincon {hardware ethernet A4:1F:72:4E:BC:BC; fixed-address 172.16.11.37; }
+host Maria_de_los_Angeles {hardware ethernet 38:59:F9:12:33:91; fixed-address 172.16.11.38; }
+host MonicaVillate {hardware ethernet A4:1F:72:4E:C5:C3; fixed-address 172.16.11.39; }
+host Myriam_Luceni {hardware ethernet 84:2B:2B:8D:94:21; fixed-address 172.16.11.40; }
+host Nancy_Lopez {hardware ethernet 5a:59:f9:12:60:17; fixed-address 172.16.11.41; }
+host Nicolas_Gonzales {hardware ethernet A4:1F:72:4E:44:F4; fixed-address 172.16.11.42; }
+host Oscar_Ferro_Portatil {hardware ethernet 38:59:F9:12:60:17; fixed-address 172.16.11.43; }
+host Paty_Corson {hardware ethernet 00:26:08:f3:fe:96; fixed-address 172.16.11.44; }
+host Raul_Soto {hardware ethernet 00:1c:f0:97:ab:37; fixed-address 172.16.11.45; }
+host ServiciosGenerales_piso5 {hardware ethernet 44:87:fc:5d:38:33; fixed-address 172.16.11.46; }
+host TataSantana {hardware ethernet F4:B7:E2:96:1A:64; fixed-address 172.16.11.47; }
+host Taty_Franki {hardware ethernet A4:1F:72:4D:CD:00; fixed-address 172.16.11.48; }
+host Viviana_Roa {hardware ethernet A4:1F:72:4D:C5:76; fixed-address 172.16.11.49; }
+host Viviana_Villar {hardware ethernet D4:BE:D9:DD:5F:A6; fixed-address 172.16.11.50; }
+host Yubina_Moreno {hardware ethernet D4:BE:D9:DB:25:1C; fixed-address 172.16.11.51; }
+
+
+# End of "subnet" caluse
+}
+
+
+#### ->> POOL DIRECTIVOS ####
+
+subnet 172.16.13.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name "supresencia";
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 172.16.13.255;
+  option routers 172.16.13.1;
+
+
+### STATIC DHCP ####
+
+
+host Diana_Ramirez {hardware ethernet C0:CB:38:55:C2:82; fixed-address 172.16.13.10; }
+host Juan_Landinez1 {hardware ethernet 00:23:12:f8:55:5b; fixed-address 172.16.13.11; }
+host Juan_Landinez2 {hardware ethernet 00:80:92:5c:6b:2b; fixed-address 172.16.13.12; }
+host Juan_Landinez3 {hardware ethernet 00:1c:b3:bd:d4:3d; fixed-address 172.16.13.13; }
+host Juan_Landinez4 {hardware ethernet 40:30:04:18:CB:89; fixed-address 172.16.13.14; }
+host Juan_Landinez5 {hardware ethernet 8c:2d:aa:31:fe:ad; fixed-address 172.16.13.15; }
+host Juan_Landinez6 {hardware ethernet 00:1c:b3:bd:d4:3d; fixed-address 172.16.13.16; }
+host Juan_Landinez7 {hardware ethernet 78:31:C1:8B:A0:63; fixed-address 172.16.13.17; }
+host Orlando_Reyes {hardware ethernet 48:60:bc:a8:98:41; fixed-address 172.16.13.18; }
+host Carlos_Olmos {hardware ethernet A0:ed:cd:70:5d:bf; fixed-address 172.16.13.19; }
+host Carlos_Olmos1 {hardware ethernet 00:26:08:f4:0e:2c; fixed-address 172.16.13.20; }
+host Natalia_Nieto {hardware ethernet 28:6a:ba:50:a8:e2; fixed-address 172.16.13.21; }
+host Natalia_Nieto1 {hardware ethernet 10:40:f3:af:6a:48; fixed-address 172.16.13.22; }
+host Natalia_Nieto2 {hardware ethernet 88:c6:63:e4:50:1b; fixed-address 172.16.13.23; }
+host Claudia_Reyes {hardware ethernet 88:cb:87:13:bf:5a; fixed-address 172.16.13.24; }
+host Claudia_Reyes1 {hardware ethernet 00:24:36:b6:a3:3c; fixed-address 172.16.13.25; }
+host Claudia_Reyes2 {hardware ethernet 4c:b1:99:3a:d4:e9; fixed-address 172.16.13.26; }
+host Pastor_Andres {hardware ethernet B8:e4:56:17:a6:94; fixed-address 172.16.13.27; }
+host Pastor_Andres1 {hardware ethernet 70:11:24:cb:f7:e0; fixed-address 172.16.13.28; }
+host Pastor_Andres2 {hardware ethernet Ec:35:86:3e:01:24; fixed-address 172.16.13.29; }
+host Pastora_Rocio {hardware ethernet 10:93:e9:00:b4:c8; fixed-address 172.16.13.30; }
+host Pastora_Rocio1 {hardware ethernet Ac:fd:ec:90:0e:54; fixed-address 172.16.13.31; }
+host Pastora_Rocio2 {hardware ethernet 10:93:e9:00:b4:c8; fixed-address 172.16.13.32; }
+host Clarita_Pira {hardware ethernet 00:24:36:b6:a4:d4; fixed-address 172.16.13.34; }
+host Clarita_Pira1 {hardware ethernet 04:54:53:2c:1a:be; fixed-address 172.16.13.35; }
+host Clarita_Pira2 {hardware ethernet 44:d8:84:06:69:e5; fixed-address 172.16.13.36; }
+host Adriana_Olaya {hardware ethernet 00:22:41:1d:25:65; fixed-address 172.16.13.37; }
+host Adriana_Olaya1 {hardware ethernet A4:d1:d2:c5:99:30; fixed-address 172.16.13.38; }
+host Adriana_Olaya2 {hardware ethernet D4:BE:D9:DB:27:C7; fixed-address 172.16.13.39; }
+host Henry_Pabon {hardware ethernet 90:b9:31:9a:21:01; fixed-address 172.16.13.42; }
+host Pastor_Orlando {hardware ethernet 00:24:36:b6:a1:af; fixed-address 172.16.13.43; }
+host Pedro_Fajardo1 {hardware ethernet 00:17:f2:e7:e5:64; fixed-address 172.16.13.45; }
+host Joy_Corson {hardware ethernet 00:19:e3:d9:dc:ec; fixed-address 172.16.13.46; }
+
+####################
+
+
+# End of "subnet" caluse
+}
+
+### POOL - PRODUCCION
+
+subnet 172.16.17.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name "supresencia";
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 172.16.17.255;
+  option routers 172.16.17.1;
+
+
+### STATIC DHCP ####
+
+host iPad_Tecnologia {
+  hardware ethernet B8:FF:61:70:E2:C5;
+  fixed-address 172.16.17.142;
+}
+
+host Natalia_Rueda {hardware ethernet 7c:c3:a1:a0:f4:fb; fixed-address 172.16.17.20; }
+host Luisa_Lamprea {hardware ethernet 8c:2d:aa:4e:70:43; fixed-address 172.16.17.21; }
+host Nana_Castro {hardware ethernet 58:b0:35:5d:28:80; fixed-address 172.16.17.22; }
+host Oscar_Galindo {hardware ethernet D8:30:62:4b:5e:7d; fixed-address 172.16.17.23; }
+host Loreni_Fajardo {hardware ethernet 3c:07:54:66:bc:11; fixed-address 172.16.17.24; }
+host Oscar_Galindo1 {hardware ethernet d8:30:62:4b:5e:7d; fixed-address 172.16.17.25; }
+#host Sistemas-IT_HP {hardware ethernet 28:E3:47:FD:2D:22; fixed-address 172.16.17.26; }
+host Carlos_Torres {hardware ethernet 04:54:53:10:11:05; fixed-address 172.16.17.27; }
+host Julian_Ramirez {hardware ethernet 34:15:9e:97:a9:f1; fixed-address 172.16.17.28; }
+host Oscar_Escobar {hardware ethernet 00:25:00:f8:eb:93; fixed-address 172.16.17.29; }
+host Pedro_Fajardo {hardware ethernet 00:17:f2:e7:e5:64; fixed-address 172.16.17.30; }
+host Oscar_Escobar1 {hardware ethernet 00:25:4b:bc:e5:8a; fixed-address 172.16.17.31; }
+host Guille_Rivas_Imac {hardware ethernet 10:dd:b1:9b:97:8a; fixed-address 172.16.17.32; }
+host Guillermo_Rivas {hardware ethernet 8c:2d:aa:4d:97:05; fixed-address 172.16.17.33; }
+host Guillermo_Rivas1 {hardware ethernet 00:1e:c2:9d:81:8c; fixed-address 172.16.17.34; }
+host Emisora {hardware ethernet F0:4D:A2:ED:B8:92; fixed-address 172.16.17.35; }
+host iMac_Fondos_TV_Wall {hardware ethernet a8:20:66:57:63:49; fixed-address 172.16.17.36; }
+host iMac_VTR_Auditorio {hardware ethernet c8:bc:c8:c8:1b:57; fixed-address 172.16.17.37; }
+host Juan_Giraldo {hardware ethernet F8:1e:df:db:c6:3f; fixed-address 172.16.17.38; }
+host Stage_Manager_Tiempos {hardware ethernet A4:1F:72:4E:C2:E5; fixed-address 172.16.17.39; }
+host Produccion_graifcador_Julian_Laverde {hardware ethernet 40:6c:8f:bc:5a:78; fixed-address 172.16.17.40; }
+host Produccion_Musica_Gerizim {hardware ethernet 40:6c:8f:bc:14:78; fixed-address 172.16.17.41; }
+host Produccion_Musical_Macbook_Pro {hardware ethernet 78:31:c1:ec:69:30; fixed-address 172.16.17.42; }
+host Victor_Sanchez {hardware ethernet 00:1f:5b:2f:66:4d; fixed-address 172.16.17.43; }
+host DanielAlonso {hardware ethernet A4:1F:72:4E:C5:E5; fixed-address 172.16.17.44; }
+host Gerson_Henao {hardware ethernet 00:25:00:f2:90:fb; fixed-address 172.16.17.45; }
+host Jorge_Ramirez {hardware ethernet 00:25:00:f2:8b:e3; fixed-address 172.16.17.46; }
+host Julian_Laverde {hardware ethernet 40:6c:8f:bc:5a:78; fixed-address 172.16.17.47; }
+host Keyla_Barreto {hardware ethernet 00:1d:4f:4a:ee:35; fixed-address 172.16.17.48; }
+#host Lida_Torres {hardware ethernet Fb4791eb366; fixed-address 172.16.17.49; }
+host Lida_Torres {hardware ethernet e8:06:88:cf:cd:9e; fixed-address 172.16.17.50; }
+host master_audio_auditorio {hardware ethernet e8:06:88:cd:a1:7b; fixed-address 172.16.17.51; }
+host Imac_SPK_auditorio {hardware ethernet 7c:c3:a1:9e:14:59; fixed-address 172.16.17.52; }
+host James_Estrada {hardware ethernet 00:3e:e1:b7:28:2d; fixed-address 172.16.18.53; }
+
+####################
+
+
+# End of "subnet" caluse
+}
+
+
+#### ->> POOL FINANCIERO ####
+#
+#
+subnet 172.16.18.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name "supresencia";
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 172.16.18.255;
+  option routers 172.16.18.1;
+
+
+### STATIC DHCP ####
+
+host android_OES {hardware ethernet 88:32:9b:21:08:48; fixed-address 172.16.18.42;}
+#host OES_IT {hardware ethernet 28:E3:47:FD:2D:22; fixed-address 172.16.18.44;}
+host Capacitacionencuentro10 {hardware ethernet 08:ED:B9:4F:CC:79; fixed-address 172.16.18.20; }
+host Capacitacionencuentro11 {hardware ethernet 08:ED:B9:4F:60:75; fixed-address 172.16.18.21; }
+host Capacitacionencuentro12 {hardware ethernet D4:BE:D9:44:1C:08; fixed-address 172.16.18.22; }
+host Capacitacionencuentro13 {hardware ethernet 08:ED:B9:4F:7B:D1; fixed-address 172.16.18.23; }
+host Capacitacionencuentro6 {hardware ethernet 08:ED:B9:4F:99:89; fixed-address 172.16.18.24; }
+host Capacitacionencuentro7 {hardware ethernet 08:ED:B9:4F:97:A9; fixed-address 172.16.18.25; }
+host Capacitacionencuentro8 {hardware ethernet 08:ED:B9:4F:80:05; fixed-address 172.16.18.26; }
+host Capacitacionencuentro9 {hardware ethernet 08:ED:B9:4F:7B:C9; fixed-address 172.16.18.27; }
+host Bodega_Coffee {hardware ethernet 78:45:C4:1D:06:62; fixed-address 172.16.18.28; }
+host Caja_Mesero_Fuente {hardware ethernet D0:67:E5:04:40:EF; fixed-address 172.16.18.29; }
+host Caja_Predicas {hardware ethernet A4:1F:72:4E:4A:55; fixed-address 172.16.18.30; }
+host caja2bebidas {hardware ethernet 78:45:C4:1D:05:6C; fixed-address 172.16.18.31; }
+host Cajero_Fuente {hardware ethernet 84:2B:2B:8E:91:EF; fixed-address 172.16.18.32; }
+host coffee-bebidas {hardware ethernet D4:BE:D9:DB:1F:FA; fixed-address 172.16.18.33; }
+host coffee-caja_Auxiliar {hardware ethernet 78:45:C4:1D:0C:79; fixed-address 172.16.18.34; }
+host coffee-caja2 {hardware ethernet F0:4D:A2:F1:37:3E; fixed-address 172.16.18.35; }
+host Contador {hardware ethernet A4:1F:72:4E:C3:22; fixed-address 172.16.18.36; }
+host Ana_Maria_Gomez {hardware ethernet 84:2B:2B:8E:91:65; fixed-address 172.16.18.37; }
+host Andrea_Pinzon {hardware ethernet 84:2B:2B:8E:1D:FC; fixed-address 172.16.18.38; }
+host Diego_Grisales {hardware ethernet A4:1F:72:4E:C3:91; fixed-address 172.16.18.39; }
+host Elizabeth_Riveros_Financiera {hardware ethernet D4:BE:D9:DB:1C:A8; fixed-address 172.16.18.40; }
+host financiero2 {hardware ethernet F0:4D:A2:ED:A2:A6; fixed-address 172.16.18.41; }
+host financiero4 {hardware ethernet F0:4D:A2:ED:B7:F5; fixed-address 172.16.18.42; }
+host Laura_villate {hardware ethernet D4:BE:D9:DA:B0:E6; fixed-address 172.16.18.43; }
+host Liliana_Ibarguen {hardware ethernet A0:48:1C:83:93:ED; fixed-address 172.16.18.44; }
+host Laura_Villate {hardware ethernet 44:87:FC:5F:0D:6B; fixed-address 172.16.18.45; }
+host Mariana_Espinosa {hardware ethernet F0:4D:A2:ED:A2:BA; fixed-address 172.16.18.46; }
+
+
+####################
+
+
+# End of "subnet" caluse
+
+
+}
+
+#### ->> POOL CALLCENTER ####
+
+subnet 172.16.21.0 netmask 255.255.255.0 {
+#  range 10.10.1.40 10.10.1.60;
+  option domain-name "supresencia";
+  option subnet-mask 255.255.255.0;
+  option broadcast-address 172.16.21.255;
+  option routers 172.16.21.1;
+
+
+### STATIC DHCP ####
+
+host AlfonsoBuitrago {hardware ethernet 1c:7e:e5:19:19:e9; fixed-address 172.16.21.20; }
+host Amparo_Reyes {hardware ethernet 00:24:1d:30:77:23; fixed-address 172.16.21.21; }
+host Andrea_Molano {hardware ethernet 44:87:fc:5f:0e:f9; fixed-address 172.16.21.22; }
+host Andres_Fonseca {hardware ethernet D4:BE:D9:DA:B4:0F; fixed-address 172.16.21.23; }
+host callcenter_Nataly {hardware ethernet 00:19:66:ca:11:d8; fixed-address 172.16.21.24; }
+host callcenter_Paula {hardware ethernet 00:19:d1:fe:66:a8; fixed-address 172.16.21.25; }
+host callcenter_sandra {hardware ethernet 00:22:68:5a:f0:61; fixed-address 172.16.21.26; }
+host callcenter_SandraOk {hardware ethernet 00:1d:7d:a4:a7:1c; fixed-address 172.16.21.27; }
+host Claudia_Orjuela {hardware ethernet C8:1F:66:05:95:F3; fixed-address 172.16.21.28; }
+host Cristina_Goyeneche {hardware ethernet 40:61:86:03:73:0f; fixed-address 172.16.21.29; }
+host Esteban_Larrota {hardware ethernet A4:1F:72:4D:C4:10; fixed-address 172.16.21.30; }
+host Johan_Suarez {hardware ethernet 00:e0:4d:7b:e1:51; fixed-address 172.16.21.31; }
+host Martha_Canon {hardware ethernet 00:19:d1:e8:9e:d7; fixed-address 172.16.21.32; }
+host Martha_Marin {hardware ethernet A4:1F:72:4E:C5:CB; fixed-address 172.16.21.33; }
+host Monica_Pinzon {hardware ethernet 00:24:1d:30:a6:43; fixed-address 172.16.21.34; }
+host Orlando_Amezquita {hardware ethernet 44:87:fc:5f:0f:88; fixed-address 172.16.21.35; }
+host Hp_Tecnologia {hardware ethernet A0:1D:48:B2:F9:46; fixed-address 172.16.21.36; }
+host Sistemas-IT_HP {hardware ethernet 28:E3:47:FD:2D:22; fixed-address 172.16.21.37; }
+
+####################
+
+
+# End of "subnet" caluse
+
+
+}
+
+
+}
+
+

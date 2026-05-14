@@ -1,0 +1,5 @@
+{
+  "name": "IP Segment Analyzer",
+  "description": "A web utility to parse .conf files and identify free IP addresses marked with '#' grouped by network segment.",
+  "requestFramePermissions": []
+}

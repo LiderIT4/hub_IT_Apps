@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  aruba-monitor:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - ARUBA_URL=${ARUBA_URL}
+      - ARUBA_TOKEN=${ARUBA_TOKEN}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - TEAMS_WEBHOOK_URL=${TEAMS_WEBHOOK_URL}
+      - GOOGLE_CHAT_WEBHOOK_URL=${GOOGLE_CHAT_WEBHOOK_URL}
+      - PORT=3000
+    volumes:
+      - ./backend/cache:/app/backend/cache
+    restart: unless-stopped

@@ -1,0 +1,81 @@
+{
+  "hiddenInterfaces": {
+    "6.NE": [
+      "mgmt0",
+      "lan1",
+      "mgmt1"
+    ],
+    "9.NE": [
+      "lan3",
+      "tlan0",
+      "twan0",
+      "mgmt1",
+      "mgmt0",
+      "lan1",
+      "tlan1",
+      "twan1"
+    ],
+    "7.NE": [
+      "mgmt1",
+      "mgmt0"
+    ],
+    "8.NE": [
+      "tlan1",
+      "mgmt1",
+      "tlan0",
+      "twan1",
+      "mgmt0",
+      "lan3",
+      "twan0"
+    ],
+    "5.NE": [
+      "mgmt1",
+      "mgmt0"
+    ],
+    "11.NE": [
+      "mgmt1",
+      "mgmt0"
+    ]
+  },
+  "customNames": {
+    "7.NE": {
+      "wan0": "Movistar",
+      "wan1": "Wifao"
+    }
+  },
+  "monitoredInterfaces": {
+    "6.NE": [
+      "lan0",
+      "wan0",
+      "wan1"
+    ],
+    "9.NE": [
+      "lan0",
+      "wan3.101",
+      "wan0",
+      "wan3"
+    ],
+    "7.NE": [
+      "wan1",
+      "wan0"
+    ],
+    "5.NE": [
+      "wan0",
+      "lan0",
+      "wan1"
+    ],
+    "8.NE": [
+      "lan0",
+      "wan3.101",
+      "wan3",
+      "wan3.100",
+      "wan3.164",
+      "wan0",
+      "lan0:v10"
+    ],
+    "11.NE": [
+      "lan0",
+      "wan0"
+    ]
+  }
+}

@@ -1,0 +1,726 @@
+[
+  {
+    "id": "6.NE",
+    "name": "SU-PRESENCIA-NOGAL",
+    "status": "Degradado",
+    "isp": "EC-XS",
+    "activeWanCount": 3,
+    "totalWanCount": 6,
+    "interfaces": [
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "152.200.165.82",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Active",
+        "publicIp": "152.200.165.30",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "6",
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:01.613Z"
+  },
+  {
+    "id": "9.NE",
+    "name": "SU-PRESENCIA-CASTELLANA-2",
+    "status": "Degradado",
+    "isp": "EC-S-P",
+    "activeWanCount": 6,
+    "totalWanCount": 17,
+    "interfaces": [
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan3",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "tlan0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "twan0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan2",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.101",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "6",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.100",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan2",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "tlan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.164",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "twan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:03.063Z"
+  },
+  {
+    "id": "7.NE",
+    "name": "SUPRESENCIA-CAMPESTRE-3",
+    "status": "Degradado",
+    "isp": "EC-XS",
+    "activeWanCount": 3,
+    "totalWanCount": 6,
+    "interfaces": [
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Active",
+        "publicIp": "45.162.83.222",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "6",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:04.524Z"
+  },
+  {
+    "id": "8.NE",
+    "name": "SU-PRESENCIA-CASTELLANA-1",
+    "status": "Degradado",
+    "isp": "EC-S-P",
+    "activeWanCount": 7,
+    "totalWanCount": 18,
+    "interfaces": [
+      {
+        "name": "tlan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "tlan0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "twan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.101",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan2",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan3",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "twan0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan2",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.100",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "6",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan3.164",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0:v10",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": true,
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:05.998Z"
+  },
+  {
+    "id": "5.NE",
+    "name": "SU-PRESENCIA-SUBA",
+    "status": "Degradado",
+    "isp": "EC-XS",
+    "activeWanCount": 3,
+    "totalWanCount": 6,
+    "interfaces": [
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "152.200.165.194",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Active",
+        "publicIp": "181.53.71.158",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "6",
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:07.415Z"
+  },
+  {
+    "id": "11.NE",
+    "name": "SU-PRESENCIA-CHIQUINQUIRA",
+    "status": "Degradado",
+    "isp": "EC-XS",
+    "activeWanCount": 2,
+    "totalWanCount": 6,
+    "interfaces": [
+      {
+        "name": "mgmt1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": "Unknown",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan1",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      }
+    ],
+    "lastUpdate": "2026-05-14T16:34:09.384Z"
+  },
+  {
+    "id": "10.NE",
+    "name": "ELSP-MEDELLIN",
+    "status": "Caído",
+    "isp": "EC-XS",
+    "activeWanCount": 0,
+    "totalWanCount": 0,
+    "interfaces": [],
+    "lastUpdate": "2026-05-14T16:34:09.570Z"
+  }
+]
