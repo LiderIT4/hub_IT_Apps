@@ -2,24 +2,36 @@ const axios = require('axios');
 const cron = require('node-cron');
 const jsonfile = require('jsonfile');
 const path = require('path');
+const fs = require('fs');
 const EventEmitter = require('events');
 
 const notificationService = require('./notificationService');
+const watchdogService = require('./watchdogService');
+const logger = require('../utils/logger');
 
 const CACHE_FILE = path.join(__dirname, '../cache/wan_status.json');
 const SETTINGS_FILE = path.join(__dirname, '../cache/ui_settings.json');
+const TRACKER_FILE = path.join(__dirname, '../cache/state_tracker.json');
 const eventBus = new EventEmitter();
 
-// In-memory state tracking for notifications
-let previousState = {};
+// In-memory state tracking
+let stateTracker = {};
+const PAUSED_SITES = ['ELSP-MEDELLIN'];
+let monitoringActive = false;
+let cronJob = null;
 
 // Configuration
 const ARUBA_URL = process.env.ARUBA_URL;
 const ARUBA_TOKEN = process.env.ARUBA_TOKEN;
 
-const PAUSED_SITES = ['ELSP-MEDELLIN'];
-
-let monitoringActive = false;
+// Diagnostics tracking for /health/details
+const diagnostics = {
+    lastQueryTime: null,
+    lastCronDurationMs: 0,
+    orchestratorConnection: 'UNKNOWN',
+    lastFetchSuccessful: false,
+    lastFetchError: null
+};
 
 const MOCK_DATA = [
     { 
@@ -62,14 +74,43 @@ const MOCK_DATA = [
     }
 ];
 
-// ─── Helper: format bps → Kbps / Mbps ──────────────────────────────────────
+// Load state tracker from cache
+function loadStateTracker() {
+    try {
+        if (fs.existsSync(TRACKER_FILE)) {
+            stateTracker = jsonfile.readFileSync(TRACKER_FILE) || {};
+            logger.info('ORCHESTRATOR', 'Archivo state_tracker.json cargado correctamente.');
+        } else {
+            stateTracker = {};
+            logger.info('ORCHESTRATOR', 'No se encontró state_tracker.json, se creará uno nuevo.');
+        }
+    } catch (err) {
+        logger.warn('ORCHESTRATOR', 'No se pudo leer el archivo state_tracker.json. Iniciando en memoria limpia.', { error: err.message });
+        stateTracker = {};
+    }
+}
+
+// Save state tracker to cache
+function saveStateTracker() {
+    try {
+        const dir = path.dirname(TRACKER_FILE);
+        if (!fs.existsSync(dir)) {
+            fs.mkdirSync(dir, { recursive: true });
+        }
+        jsonfile.writeFileSync(TRACKER_FILE, stateTracker, { spaces: 2 });
+    } catch (err) {
+        logger.error('ORCHESTRATOR', 'Error al escribir el archivo state_tracker.json:', { error: err.message });
+    }
+}
+
+// Format bps → Kbps / Mbps
 function formatBandwidth(bps) {
     if (bps === undefined || bps === null || isNaN(bps)) return '0 bps';
     if (bps < 1000000) return (bps / 1000).toFixed(1) + ' Kbps';
     return (bps / 1000000).toFixed(1) + ' Mbps';
 }
 
-// ─── Helper: fetch tunnel metrics (latency + loss) for a given appliance ────
+// Fetch tunnel metrics (latency + loss) for a given appliance
 async function fetchTunnelMetrics(applianceId) {
     if (!ARUBA_TOKEN || !ARUBA_URL) return { latency: null, packetLoss: null };
     try {
@@ -82,7 +123,6 @@ async function fetchTunnelMetrics(applianceId) {
 
         if (list.length === 0) return { latency: null, packetLoss: null };
 
-        // Average across all active tunnels
         let totalLatency = 0, totalLoss = 0, count = 0;
         list.forEach(t => {
             const lat = t.latency ?? t.rtt ?? t.meanRtt ?? null;
@@ -97,51 +137,68 @@ async function fetchTunnelMetrics(applianceId) {
         };
     } catch (err) {
         if (!err.response || err.response.status !== 404) {
-            console.warn(`[Aruba] No se pudieron obtener métricas de túnel para ${applianceId}: ${err.message}`);
+            logger.warn('ORCHESTRATOR', `No se obtuvieron métricas de túnel para ${applianceId}: ${err.message}`);
         }
         return { latency: null, packetLoss: null };
     }
 }
 
+// Initialize tracker
+loadStateTracker();
+
 const orchestratorService = {
     eventBus,
+    cronJob,
 
     async fetchWanStatus() {
+        const startTime = Date.now();
+        diagnostics.lastQueryTime = new Date().toISOString();
+        
+        // Ping the watchdog to signal health
+        watchdogService.ping();
+
         try {
             const settings = await this.readSettings().catch(() => ({}));
             const monitoredInterfaces = settings.monitoredInterfaces || {};
             const hiddenInterfaces = settings.hiddenInterfaces || {};
 
             if (!ARUBA_TOKEN || !ARUBA_URL) {
-                // Simulation mode if no credentials
-                return this.simulateData();
+                // Simulation mode
+                const data = this.simulateData();
+                diagnostics.orchestratorConnection = 'SIMULATED';
+                diagnostics.lastFetchSuccessful = true;
+                diagnostics.lastFetchError = null;
+                diagnostics.lastCronDurationMs = Date.now() - startTime;
+                return data;
             }
+
+            logger.info('ORCHESTRATOR', 'Consultando estado de sedes al Aruba Orchestrator...');
 
             // Real API Call to SilverPeak Orchestrator
             const response = await axios.get(`${ARUBA_URL}/gms/rest/appliance`, {
-                headers: { 'X-Auth-Token': ARUBA_TOKEN.trim() }
+                headers: { 'X-Auth-Token': ARUBA_TOKEN.trim() },
+                timeout: 15000
             });
 
             const rawData = response.data;
+            if (!Array.isArray(rawData)) {
+                throw new Error('La respuesta del Orchestrator no es una lista válida.');
+            }
+
             const neIds = rawData.map(app => app.id || app.neId || app.nePk).filter(Boolean);
 
             // Fetch Throughput Stats for all appliances (Last 10 minutes)
             let throughputMap = {};
             try {
                 const now = Date.now();
-                const startTime = now - 600000;
-                const endTime = now;
-                const statsResponse = await axios.post(`${ARUBA_URL}/gms/rest/stats/aggregate/interface?granularity=minute&startTime=${startTime}&endTime=${endTime}`, {
-                    neIds: neIds
-                }, { 
-                    headers: { 'X-Auth-Token': ARUBA_TOKEN.trim() },
-                    timeout: 15000 
-                });
+                const startTimeStats = now - 600000;
+                const statsResponse = await axios.post(
+                    `${ARUBA_URL}/gms/rest/stats/aggregate/interface?granularity=minute&startTime=${startTimeStats}&endTime=${now}`,
+                    { neIds: neIds },
+                    { headers: { 'X-Auth-Token': ARUBA_TOKEN.trim() }, timeout: 15000 }
+                );
                 
                 const statsData = statsResponse.data || {};
-                
-
-
                 neIds.forEach(id => {
                     const siteStats = statsData[id] || {};
                     throughputMap[id] = {};
@@ -149,21 +206,15 @@ const orchestratorService = {
                         const metrics = siteStats[ifName] || {};
                         const rxPoints = metrics.AVG_BW_RX || [];
                         const txPoints = metrics.AVG_BW_TX || [];
-                        
-                        // Get the last NON-ZERO data point if possible, or just the last one
                         const lastIn = rxPoints.length > 0 ? rxPoints[rxPoints.length - 1] : 0;
                         const lastOut = txPoints.length > 0 ? txPoints[txPoints.length - 1] : 0;
-
                         throughputMap[id][ifName] = { in: lastIn, out: lastOut };
                     });
                 });
-
-
             } catch (err) {
-                console.error('[Aruba] Error al obtener estadísticas de throughput:', err.message);
+                logger.error('ORCHESTRATOR', `Error al obtener estadísticas de throughput: ${err.message}`);
             }
 
-            // Map the SilverPeak appliance data to our dashboard structure
             const mappedData = [];
 
             for (const app of rawData) {
@@ -175,43 +226,34 @@ const orchestratorService = {
                     continue;
                 }
 
-
-
-                let status = 'Desconocido';
-                if (app.state === 1) status = 'Operativo';
-                else if (app.state === 2) status = 'Caído';
-                else status = 'Con enlaces caídos';
-
-                // Fetch Interfaces for this appliance (using the specific working endpoint)
+                // Fetch Interfaces for this appliance
                 let interfaces = [];
-                const path = `/gms/rest/interfaceState/${applianceId}?cached=false`;
+                const ifPath = `/gms/rest/interfaceState/${applianceId}?cached=false`;
 
                 try {
-                    const ifResponse = await axios.get(`${ARUBA_URL}${path}`, {
+                    const ifResponse = await axios.get(`${ARUBA_URL}${ifPath}`, {
                         headers: { 'X-Auth-Token': ARUBA_TOKEN.trim() },
                         timeout: 10000
                     });
 
-                    const data = ifResponse.data;
+                    const data = ifResponse.data || {};
                     const ifInfo = data.ifInfo || [];
                     
-
                     if (Array.isArray(ifInfo)) {
-                        // Map all interfaces for now to see what's inside
                         interfaces = ifInfo.map(iface => ({
-                                name: iface.ifname,
-                                status: iface.oper === true ? 'Active' : 'Inactive',
-                                publicIp: iface.publicIp || 'N/A',
-                                speed: iface.speed || 'Unknown',
-                                admin: iface.admin,
-                                oper: iface.oper,
-                                label: iface.label,
-                                inBps: (throughputMap[applianceId] && throughputMap[applianceId][iface.ifname]) ? throughputMap[applianceId][iface.ifname].in : 0,
-                                outBps: (throughputMap[applianceId] && throughputMap[applianceId][iface.ifname]) ? throughputMap[applianceId][iface.ifname].out : 0
-                            }));
+                            name: iface.ifname,
+                            status: iface.oper === true ? 'Active' : 'Inactive',
+                            publicIp: iface.publicIp || 'N/A',
+                            speed: iface.speed || 'Unknown',
+                            admin: iface.admin,
+                            oper: iface.oper,
+                            label: iface.label,
+                            inBps: (throughputMap[applianceId] && throughputMap[applianceId][iface.ifname]) ? throughputMap[applianceId][iface.ifname].in : 0,
+                            outBps: (throughputMap[applianceId] && throughputMap[applianceId][iface.ifname]) ? throughputMap[applianceId][iface.ifname].out : 0
+                        }));
                     }
                 } catch (ifError) {
-                    console.error(`[Aruba] Error interfaces ${app.hostName}: ${ifError.message}`);
+                    logger.error('ORCHESTRATOR', `Error al consultar interfaces de ${hostName}: ${ifError.message}`);
                 }
 
                 // Determine Appliance Health based on WAN link status
@@ -235,37 +277,41 @@ const orchestratorService = {
                         calculatedStatus = 'Caído';
                     }
                 } else {
-                    // Si no hay enlaces filtrados o no pudimos obtener interfaces
                     calculatedStatus = 'Caído';
-                    
-                    // Solo si realmente no pudimos obtener info de interfaces, miramos el estado general
-                    // pero priorizamos el estado de "Caído" si sabemos que no hay links
                     if (interfaces.length === 0 && app.state === 2) {
                         calculatedStatus = 'Caído';
                     }
                 }
 
-                // ── Tunnel metrics: latency + packet loss ────────────────
+                // Tunnel metrics
                 const tunnelMetrics = await fetchTunnelMetrics(applianceId);
 
-                // ── Bandwidth: sum only monitored/filtered interfaces ───────────────────────
+                // Bandwidth: sum only monitored/filtered interfaces
                 const totalInBps  = toCheck.reduce((s, i) => s + (i.inBps  || 0), 0);
                 const totalOutBps = toCheck.reduce((s, i) => s + (i.outBps || 0), 0);
 
-                // ── Latency fallback when link is fully down ─────────────────
-                const latencyDisplay     = tunnelMetrics.latency !== null
+                // Latency fallback
+                const latencyDisplay = tunnelMetrics.latency !== null
                     ? `${tunnelMetrics.latency} ms`
                     : (calculatedStatus === 'Caído' ? 'Sin respuesta' : 'N/A');
-                const packetLossDisplay  = tunnelMetrics.packetLoss !== null
+                const packetLossDisplay = tunnelMetrics.packetLoss !== null
                     ? `${tunnelMetrics.packetLoss}%`
                     : (calculatedStatus === 'Caído' ? '100%' : 'N/A');
 
-                // ── Resolve custom aliases for monitored interfaces ─────────────────
+                // Resolve custom aliases for monitored interfaces
                 const siteCustomNames = (settings.customNames || {})[applianceId] || {};
                 const monitoredIfaces = toCheck.map(iface => ({
                     name: siteCustomNames[iface.name] || iface.name,
                     oper: iface.oper
                 }));
+
+                // Get state change timestamp
+                if (!stateTracker[applianceId]) {
+                    stateTracker[applianceId] = {
+                        status: calculatedStatus,
+                        lastChanged: Date.now()
+                    };
+                }
 
                 mappedData.push({
                     id: applianceId,
@@ -275,12 +321,12 @@ const orchestratorService = {
                     activeWanCount: activeLinks,
                     totalWanCount: totalLinks,
                     interfaces: interfaces,
-                    monitoredIfaces,       // filtered + alias-resolved, used by notifications
-                    // Telemetry for notifications
+                    monitoredIfaces,
                     latency: latencyDisplay,
                     packetLoss: packetLossDisplay,
                     bandwidthRx: formatBandwidth(totalInBps),
                     bandwidthTx: formatBandwidth(totalOutBps),
+                    lastStateChange: stateTracker[applianceId].lastChanged,
                     lastUpdate: new Date()
                 });
 
@@ -290,23 +336,87 @@ const orchestratorService = {
 
             await this.checkStatusChanges(mappedData);
             await this.saveToCache(mappedData);
+            
+            // Emit SSE update
             eventBus.emit('wanUpdate', mappedData);
+
+            diagnostics.lastFetchSuccessful = true;
+            diagnostics.lastFetchError = null;
+            diagnostics.orchestratorConnection = 'CONNECTED';
+            diagnostics.lastCronDurationMs = Date.now() - startTime;
+
             return mappedData;
         } catch (error) {
+            diagnostics.lastFetchSuccessful = false;
+            diagnostics.lastFetchError = error.message;
+            diagnostics.orchestratorConnection = 'DISCONNECTED';
+            diagnostics.lastCronDurationMs = Date.now() - startTime;
+
             if (error.response && error.response.status === 401) {
-                console.error('Aruba Auth Error (401): Verifique el TOKEN y que la IP del servidor esté permitida en el Orchestrator.');
-                console.error('Detalle:', error.response.data);
+                logger.error('ORCHESTRATOR', 'Error de Autenticación Aruba (401): Verifique credenciales.', { detail: error.response.data });
             } else {
-                console.error('Error fetching Aruba WAN Status:', error.message);
+                logger.error('ORCHESTRATOR', `Error al consultar estado WAN: ${error.message}`);
             }
             return await this.readFromCache();
         }
     },
 
     simulateData() {
+        const settings = jsonfile.readFileSync(SETTINGS_FILE, { throws: false }) || {};
+        const monitoredInterfaces = settings.monitoredInterfaces || {};
+        const hiddenInterfaces = settings.hiddenInterfaces || {};
+
         const updated = MOCK_DATA.map(site => {
-            site.lastUpdate = new Date();
-            return site;
+            const monitoredList = monitoredInterfaces[site.id] || [];
+            const hiddenList = hiddenInterfaces[site.id] || [];
+
+            const toCheck = monitoredList.length > 0
+                ? site.interfaces.filter(iface => monitoredList.some(m => m.toLowerCase() === iface.name.toLowerCase()))
+                : site.interfaces.filter(iface => !hiddenList.some(h => h.toLowerCase() === iface.name.toLowerCase()));
+
+            const activeLinks = toCheck.filter(l => l.oper === true).length;
+            const totalLinks = toCheck.length;
+
+            let calculatedStatus = 'Caído';
+            if (totalLinks > 0) {
+                if (activeLinks === totalLinks) {
+                    calculatedStatus = 'Operativo';
+                } else if (activeLinks > 0) {
+                    calculatedStatus = 'Con enlaces caídos';
+                } else {
+                    calculatedStatus = 'Caído';
+                }
+            } else {
+                calculatedStatus = 'Caído';
+            }
+
+            // Custom aliases
+            const siteCustomNames = (settings.customNames || {})[site.id] || {};
+            const monitoredIfaces = toCheck.map(iface => ({
+                name: siteCustomNames[iface.name] || iface.name,
+                oper: iface.oper
+            }));
+
+            if (!stateTracker[site.id]) {
+                stateTracker[site.id] = {
+                    status: calculatedStatus,
+                    lastChanged: Date.now()
+                };
+            }
+
+            return {
+                ...site,
+                status: calculatedStatus,
+                activeWanCount: activeLinks,
+                totalWanCount: totalLinks,
+                monitoredIfaces,
+                latency: site.status === 'Caído' ? 'Sin respuesta' : '25 ms',
+                packetLoss: site.status === 'Caído' ? '100%' : '0.0%',
+                bandwidthRx: '12.4 Mbps',
+                bandwidthTx: '1.8 Mbps',
+                lastStateChange: stateTracker[site.id].lastChanged,
+                lastUpdate: new Date()
+            };
         });
 
         this.checkStatusChanges(updated);
@@ -316,57 +426,121 @@ const orchestratorService = {
     },
 
     async checkStatusChanges(currentData) {
+        let hasChanges = false;
         currentData.forEach(site => {
-            const previous = previousState[site.id];
-            if (previous && previous !== site.status) {
-                console.log(`[Aruba] 🔔 Cambio de estado: ${site.name} → ${previous} ➜ ${site.status}`);
-                notificationService.notifyStatusChange(site, previous);
+            const prev = stateTracker[site.id];
+
+            if (!prev) {
+                stateTracker[site.id] = {
+                    status: site.status,
+                    lastChanged: Date.now()
+                };
+                hasChanges = true;
+            } else if (prev.status !== site.status) {
+                logger.info('ORCHESTRATOR', `🔔 Cambio de estado: ${site.name} → ${prev.status} ➜ ${site.status}`);
+                
+                const elapsedMs = Date.now() - prev.lastChanged;
+                const oldStatus = prev.status;
+
+                // Update tracking
+                prev.status = site.status;
+                prev.lastChanged = Date.now();
+                stateTracker[site.id] = prev;
+                hasChanges = true;
+
+                // Notify with duration
+                notificationService.notifyStatusChange(site, oldStatus, elapsedMs);
             }
-            previousState[site.id] = site.status;
         });
+
+        if (hasChanges) {
+            saveStateTracker();
+        }
     },
 
     async saveToCache(data) {
         try {
             await jsonfile.writeFile(CACHE_FILE, data, { spaces: 2 });
         } catch (err) {
-            // Silently fail cache if folder not ready
+            logger.error('ORCHESTRATOR', `Error al escribir wan_status.json cache: ${err.message}`);
         }
     },
 
     async readFromCache() {
         try {
-            return await jsonfile.readFile(CACHE_FILE);
+            if (fs.existsSync(CACHE_FILE)) {
+                return await jsonfile.readFile(CACHE_FILE);
+            }
         } catch (err) {
-            return MOCK_DATA;
+            logger.error('ORCHESTRATOR', `Error al leer wan_status.json cache: ${err.message}`);
         }
+        return MOCK_DATA;
     },
 
     async saveSettings(settings) {
+        if (!settings || typeof settings !== 'object') {
+            logger.warn('ORCHESTRATOR', 'Rechazado guardado de configuración: parámetros inválidos.');
+            return false;
+        }
         try {
             await jsonfile.writeFile(SETTINGS_FILE, settings, { spaces: 2 });
+            logger.info('ORCHESTRATOR', 'Configuración de UI guardada correctamente.');
             return true;
         } catch (err) {
-            console.error('Error saving UI settings:', err);
+            logger.error('ORCHESTRATOR', `Error al guardar ui_settings.json: ${err.message}`);
             return false;
         }
     },
 
     async readSettings() {
         try {
-            return await jsonfile.readFile(SETTINGS_FILE);
+            if (fs.existsSync(SETTINGS_FILE)) {
+                return await jsonfile.readFile(SETTINGS_FILE);
+            }
         } catch (err) {
-            // Return empty settings if file doesn't exist
-            return { hiddenInterfaces: {}, customNames: {} };
+            logger.error('ORCHESTRATOR', `Error al leer ui_settings.json: ${err.message}`);
         }
+        return { hiddenInterfaces: {}, customNames: {}, monitoredInterfaces: {} };
     },
 
     startMonitoring() {
         if (monitoringActive) return;
-        console.log('[Aruba] 🟢 Monitor WAN iniciado (ciclo cada 1 minuto)');
-        cron.schedule('*/1 * * * *', async () => { await this.fetchWanStatus(); });
+        logger.info('ORCHESTRATOR', '🟢 Iniciando tareas de Monitoreo WAN...');
+        
+        // Initial fetch
+        this.fetchWanStatus().catch(() => {});
+
+        // Schedule cron task every 1 minute
+        this.cronJob = cron.schedule('*/1 * * * *', async () => {
+            logger.info('ORCHESTRATOR', 'Ejecutando ciclo cron programado...');
+            await this.fetchWanStatus().catch(() => {});
+        });
+
         monitoringActive = true;
-        this.fetchWanStatus();
+
+        // Start watchdog supervisor
+        watchdogService.start(this);
+    },
+
+    restartMonitoring() {
+        logger.warn('ORCHESTRATOR', '⚠️ Reinicio automático del servicio de monitoreo solicitado...');
+        if (this.cronJob) {
+            try {
+                this.cronJob.stop();
+            } catch (err) {
+                logger.error('ORCHESTRATOR', `Error al detener cronJob: ${err.message}`);
+            }
+        }
+        monitoringActive = false;
+        this.startMonitoring();
+    },
+
+    getDiagnostics() {
+        return {
+            ...diagnostics,
+            monitoringActive,
+            watchdog: watchdogService.getStatus()
+        };
     }
 };
 

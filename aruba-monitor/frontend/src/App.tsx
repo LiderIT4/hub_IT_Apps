@@ -32,6 +32,19 @@ const App: React.FC = () => {
     return `${bps} bps`;
   };
 
+  const formatDuration = (ms: number) => {
+    if (!ms || isNaN(ms) || ms < 0) return 'N/A';
+    const seconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    if (days > 0) return `${days}d ${hours % 24}h`;
+    if (hours > 0) return `${hours}h ${minutes % 60}m`;
+    if (minutes > 0) return `${minutes}m`;
+    return 'Hace un momento';
+  };
+
   const [sites, setSites] = useState<WanSite[]>([]);
   const [theme, setTheme] = useState(getThemeFromUrl());
   const [hiddenInterfaces, setHiddenInterfaces] = useState<Record<string, string[]>>({});
@@ -266,23 +279,35 @@ const App: React.FC = () => {
                             </div>
                           </td>
                           <td className="py-4">
-                            <span className={`badge ${site.status === 'Operativo' ? 'badge-success' : site.status === 'Con enlaces caídos' ? 'badge-warning' : 'badge-danger'}`}>
-                              {site.status}
-                            </span>
+                            <div className="flex flex-col gap-1">
+                              <span className={`badge w-fit ${site.status === 'Operativo' ? 'badge-success' : site.status === 'Con enlaces caídos' ? 'badge-warning' : 'badge-danger'}`}>
+                                {site.status}
+                              </span>
+                              {site.lastStateChange && (
+                                <span className="text-[10px] text-slate-500 font-mono flex items-center gap-1">
+                                  <Clock size={10} /> {formatDuration(Date.now() - new Date(site.lastStateChange).getTime())}
+                                </span>
+                              )}
+                            </div>
                           </td>
                           <td className="py-4 text-sm font-bold">{site.isp}</td>
                           <td className="py-4">
-                            <div className="flex items-center gap-2">
-                              <div className="text-sm font-bold font-mono">
-                                {site.activeWanCount} / {site.totalWanCount}
+                            <div className="flex flex-col gap-1">
+                              <div className="flex items-center gap-2">
+                                <div className="text-sm font-bold font-mono">
+                                  {site.activeWanCount} / {site.totalWanCount}
+                                </div>
+                                <div className="flex gap-1">
+                                  {(site.interfaces || [])
+                                    .filter((iface: any) => monitoredInterfaces[site.id]?.includes(iface.name) || (monitoredInterfaces[site.id]?.length === 0 || !monitoredInterfaces[site.id]))
+                                    .filter((iface: any) => !(hiddenInterfaces[site.id] || []).includes(iface.name))
+                                    .map((iface: any, i: number) => (
+                                    <div key={i} className={`w-1.5 h-3 rounded-full ${iface.oper ? 'bg-emerald-500' : 'bg-rose-500'}`}></div>
+                                  ))}
+                                </div>
                               </div>
-                              <div className="flex gap-1">
-                                {(site.interfaces || [])
-                                  .filter((iface: any) => monitoredInterfaces[site.id]?.includes(iface.name) || (monitoredInterfaces[site.id]?.length === 0 || !monitoredInterfaces[site.id]))
-                                  .filter((iface: any) => !(hiddenInterfaces[site.id] || []).includes(iface.name))
-                                  .map((iface: any, i: number) => (
-                                  <div key={i} className={`w-1.5 h-3 rounded-full ${iface.oper ? 'bg-emerald-500' : 'bg-rose-500'}`}></div>
-                                ))}
+                              <div className="text-[10px] font-bold" style={{ color: 'var(--text-muted)' }}>
+                                Disp: {site.totalWanCount > 0 ? Math.round((site.activeWanCount / site.totalWanCount) * 100) : (site.status === 'Operativo' ? 100 : 0)}%
                               </div>
                             </div>
                           </td>
@@ -298,6 +323,48 @@ const App: React.FC = () => {
                           <tr className="border-b" style={{ backgroundColor: 'var(--bg-main)', borderColor: 'var(--border)' }}>
                             <td colSpan={6} className="px-6 py-4 animate-in fade-in slide-in-from-top-2 duration-200">
                               <div className="flex flex-col gap-4">
+                                {/* Operational Summary Card */}
+                                <div className="p-4 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2 shadow-sm" style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+                                  <div className="flex items-center gap-6">
+                                    <div>
+                                      <span className="text-[10px] uppercase font-bold block mb-1" style={{ color: 'var(--text-muted)' }}>Interfaces Monitorizadas</span>
+                                      <div className="text-sm font-bold font-mono">{site.activeWanCount} / {site.totalWanCount} activas</div>
+                                    </div>
+                                    <div className="w-px h-8 bg-slate-200 dark:bg-slate-800 hidden md:block"></div>
+                                    <div>
+                                      <span className="text-[10px] uppercase font-bold block mb-1" style={{ color: 'var(--text-muted)' }}>Disponibilidad</span>
+                                      <div className="text-sm font-black font-mono text-amber-500">
+                                        {site.totalWanCount > 0 ? Math.round((site.activeWanCount / site.totalWanCount) * 100) : (site.status === 'Operativo' ? 100 : 0)}%
+                                      </div>
+                                    </div>
+                                  </div>
+                                  
+                                  <div className="flex flex-wrap gap-4 text-xs font-bold">
+                                    <div className="flex items-center gap-1.5 bg-emerald-500/10 text-emerald-500 px-2.5 py-1 rounded-lg">
+                                      <span>Interfaces activas:</span>
+                                      <span className="font-normal font-mono text-[11px]">
+                                        {(site.interfaces || [])
+                                          .filter((iface: any) => monitoredInterfaces[site.id]?.includes(iface.name) || (monitoredInterfaces[site.id]?.length === 0 || !monitoredInterfaces[site.id]))
+                                          .filter((iface: any) => !(hiddenInterfaces[site.id] || []).includes(iface.name))
+                                          .filter((iface: any) => iface.oper)
+                                          .map((iface: any) => `✔ ${(customNames[site.id] || {})[iface.name] || iface.name}`)
+                                          .join(', ') || 'Ninguna'}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-center gap-1.5 bg-rose-500/10 text-rose-500 px-2.5 py-1 rounded-lg">
+                                      <span>Interfaces caídas:</span>
+                                      <span className="font-normal font-mono text-[11px]">
+                                        {(site.interfaces || [])
+                                          .filter((iface: any) => monitoredInterfaces[site.id]?.includes(iface.name) || (monitoredInterfaces[site.id]?.length === 0 || !monitoredInterfaces[site.id]))
+                                          .filter((iface: any) => !(hiddenInterfaces[site.id] || []).includes(iface.name))
+                                          .filter((iface: any) => !iface.oper)
+                                          .map((iface: any) => `✖ ${(customNames[site.id] || {})[iface.name] || iface.name}`)
+                                          .join(', ') || 'Ninguna'}
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+
                                 <div className="flex flex-wrap gap-4">
                                     {site.interfaces
                                      .filter((iface: any) => !(hiddenInterfaces[site.id] || []).includes(iface.name))

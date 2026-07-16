@@ -1,4 +1,5 @@
 const axios = require('axios');
+const logger = require('../utils/logger');
 
 // Configuration from environment variables
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
@@ -15,7 +16,27 @@ function getIfaceLists(site) {
     };
 }
 
-// Helper: plain-text interface summary (Telegram / Teams)
+// Helper: format duration in human-readable format
+function formatDuration(ms) {
+    if (ms === undefined || ms === null || isNaN(ms)) return 'N/A';
+    const seconds = Math.floor(ms / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    if (days > 0) {
+        return `${days} ${days === 1 ? 'día' : 'días'} y ${hours % 24} ${hours % 24 === 1 ? 'hora' : 'horas'}`;
+    }
+    if (hours > 0) {
+        return `${hours} ${hours === 1 ? 'hora' : 'horas'} y ${minutes % 60} ${minutes % 60 === 1 ? 'minuto' : 'minutos'}`;
+    }
+    if (minutes > 0) {
+        return `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
+    }
+    return 'menos de un minuto';
+}
+
+// Helper: plain-text interface summary (Telegram / Teams / Fallbacks)
 function buildIfaceText(site) {
     const { activeList, downList } = getIfaceLists(site);
 
@@ -41,43 +62,48 @@ const notificationService = {
      * Sends an alert when a WAN link status changes.
      * @param {Object} site      The site object with current data (includes monitoredIfaces)
      * @param {String} oldStatus Previous status string
+     * @param {Number} elapsedMs Time spent in the previous status
      */
-    async notifyStatusChange(site, oldStatus) {
-        console.log(`[Notification] ${site.name}: ${oldStatus} → ${site.status}`);
+    async notifyStatusChange(site, oldStatus, elapsedMs) {
+        logger.info('NOTIF', `🔔 Alerta: ${site.name} cambió de ${oldStatus} → ${site.status}. Duración estado anterior: ${formatDuration(elapsedMs)}`);
 
         if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-            await this.sendToTelegram(this.formatPlainText(site, oldStatus));
+            await this.sendToTelegram(this.formatPlainText(site, oldStatus, elapsedMs));
         }
         if (TEAMS_WEBHOOK_URL) {
-            await this.sendToTeams(site, oldStatus);
+            await this.sendToTeams(site, oldStatus, elapsedMs);
         }
         if (GOOGLE_CHAT_WEBHOOK_URL) {
-            await this.sendToGoogleChat(site, oldStatus);
+            await this.sendToGoogleChat(site, oldStatus, elapsedMs);
         }
     },
 
     // Formatters
 
-    formatPlainText(site, oldStatus) {
+    formatPlainText(site, oldStatus, elapsedMs) {
         const emoji = site.status === 'Operativo' ? '✅' : site.status === 'Caído' ? '🚨' : '⚠️';
         const testBanner = site.isTest ? '⚠️ *NOTIFICACIÓN DE PRUEBA — NO ES UN EVENTO REAL* ⚠️\n\n' : '';
         const ifaceSummary = buildIfaceText(site);
+        const availabilityPct = site.totalWanCount > 0 ? Math.round((site.activeWanCount / site.totalWanCount) * 100) : (site.status === 'Operativo' ? 100 : 0);
+        const elapsedText = elapsedMs !== undefined ? `Hace ${formatDuration(elapsedMs)}` : 'N/A';
+
         return testBanner +
                `${emoji} *ARUBA WAN ALERT*\n\n` +
                `*Sede:* ${site.name}\n` +
                `*Estado:* ${site.status} (era ${oldStatus})\n` +
                `*ISP:* ${site.isp}\n` +
+               `*Disponibilidad:* ${site.activeWanCount} / ${site.totalWanCount} enlaces (${availabilityPct}%)\n` +
                `*Latencia:* ${site.latency ?? 'N/A'}\n` +
                `*Pérdida:* ${site.packetLoss ?? 'N/A'}\n` +
                `*Tráfico Rx:* ${site.bandwidthRx ?? 'N/A'} | *Tx:* ${site.bandwidthTx ?? 'N/A'}\n` +
-               `*Enlaces activos:* ${site.activeWanCount ?? '?'} / ${site.totalWanCount ?? '?'}\n\n` +
-               `${ifaceSummary}\n\n` +
+               `*Último cambio:* ${elapsedText}\n\n` +
+               ifaceSummary + '\n\n' +
                `*Hora:* ${new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })}`;
     },
 
     // Google Chat
 
-    async sendToGoogleChat(site, oldStatus) {
+    async sendToGoogleChat(site, oldStatus, elapsedMs) {
         try {
             const isDown      = site.status === 'Caído';
             const isRecovered = site.status === 'Operativo';
@@ -85,7 +111,10 @@ const notificationService = {
             const headerColor = isDown ? '#B71C1C' : isRecovered ? '#1B5E20' : '#F57F17';
             const headerEmoji = isDown ? '🚨' : isRecovered ? '✅' : '⚠️';
             const statusLabel = `${headerEmoji} ${site.status} (era ${oldStatus})`;
-            const linksLine   = `${site.activeWanCount ?? '?'} / ${site.totalWanCount ?? '?'} activos`;
+            
+            const availabilityPct = site.totalWanCount > 0 ? Math.round((site.activeWanCount / site.totalWanCount) * 100) : (site.status === 'Operativo' ? 100 : 0);
+            const linksLine   = `${site.activeWanCount ?? '?'} / ${site.totalWanCount ?? '?'} activos (${availabilityPct}%)`;
+            const elapsedText = elapsedMs !== undefined ? `Hace ${formatDuration(elapsedMs)}` : 'N/A';
 
             const { activeList, downList } = getIfaceLists(site);
             const ifaceWidgets = [];
@@ -170,6 +199,13 @@ const notificationService = {
                                             topLabel: 'Enlaces WAN',
                                             text: linksLine,
                                             startIcon: { materialIcon: { name: 'cable', fill: true } }
+                                        }
+                                    },
+                                    {
+                                        decoratedText: {
+                                            topLabel: 'Último cambio (Duración del estado anterior)',
+                                            text: elapsedText,
+                                            startIcon: { materialIcon: { name: 'history', fill: true } }
                                         }
                                     }
                                 ]
@@ -257,14 +293,14 @@ const notificationService = {
             };
 
             await axios.post(GOOGLE_CHAT_WEBHOOK_URL, payload);
-            console.log('[GoogleChat] Notificación enviada correctamente.');
+            logger.info('NOTIF', '[GoogleChat] Notificación enviada correctamente.');
         } catch (error) {
-            console.error('[GoogleChat] Error al enviar notificación:', error.response?.data || error.message);
+            logger.error('NOTIF', `[GoogleChat] Error al enviar notificación: ${error.response?.data || error.message}`);
             try {
-                await axios.post(GOOGLE_CHAT_WEBHOOK_URL, { text: this.formatPlainText(site, oldStatus) });
-                console.log('[GoogleChat] Fallback de texto plano enviado.');
+                await axios.post(GOOGLE_CHAT_WEBHOOK_URL, { text: this.formatPlainText(site, oldStatus, elapsedMs) });
+                logger.info('NOTIF', '[GoogleChat] Fallback de texto plano enviado.');
             } catch (e2) {
-                console.error('[GoogleChat] Fallback también falló:', e2.message);
+                logger.error('NOTIF', `[GoogleChat] Fallback falló: ${e2.message}`);
             }
         }
     },
@@ -278,18 +314,20 @@ const notificationService = {
                 text: text,
                 parse_mode: 'Markdown'
             });
-            console.log('[Telegram] Notificación enviada.');
+            logger.info('NOTIF', '[Telegram] Notificación enviada.');
         } catch (error) {
-            console.error('[Telegram] Error:', error.message);
+            logger.error('NOTIF', `[Telegram] Error: ${error.message}`);
         }
     },
 
     // Microsoft Teams
 
-    async sendToTeams(site, oldStatus) {
+    async sendToTeams(site, oldStatus, elapsedMs) {
         try {
             const color = site.status === 'Operativo' ? '00B050' : site.status === 'Caído' ? 'FF0000' : 'FFC000';
             const { activeList, downList } = getIfaceLists(site);
+            const availabilityPct = site.totalWanCount > 0 ? Math.round((site.activeWanCount / site.totalWanCount) * 100) : (site.status === 'Operativo' ? 100 : 0);
+            const elapsedText = elapsedMs !== undefined ? `Hace ${formatDuration(elapsedMs)}` : 'N/A';
 
             const facts = [
                 { name: 'ISP',                value: site.isp ?? 'N/A' },
@@ -297,7 +335,8 @@ const notificationService = {
                 { name: 'Pérdida de paquetes', value: site.packetLoss ?? 'N/A' },
                 { name: 'Tráfico Rx',          value: site.bandwidthRx ?? '0 bps' },
                 { name: 'Tráfico Tx',          value: site.bandwidthTx ?? '0 bps' },
-                { name: 'Enlaces activos',      value: `${site.activeWanCount}/${site.totalWanCount}` }
+                { name: 'Enlaces activos',      value: `${site.activeWanCount}/${site.totalWanCount} (${availabilityPct}%)` },
+                { name: 'Último cambio',       value: elapsedText }
             ];
 
             if (site.status === 'Operativo') {
@@ -334,9 +373,9 @@ const notificationService = {
             };
 
             await axios.post(TEAMS_WEBHOOK_URL, payload);
-            console.log('[Teams] Notificación enviada.');
+            logger.info('NOTIF', '[Teams] Notificación enviada.');
         } catch (error) {
-            console.error('[Teams] Error:', error.message);
+            logger.error('NOTIF', `[Teams] Error: ${error.message}`);
         }
     }
 };
