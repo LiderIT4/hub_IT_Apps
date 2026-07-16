@@ -2,10 +2,10 @@
   {
     "id": "6.NE",
     "name": "SU-PRESENCIA-NOGAL",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-XS",
     "activeWanCount": 3,
-    "totalWanCount": 6,
+    "totalWanCount": 3,
     "interfaces": [
       {
         "name": "mgmt0",
@@ -74,19 +74,33 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "lan0",
+        "oper": true
+      },
+      {
+        "name": "wan0",
+        "oper": true
+      },
+      {
+        "name": "wan1",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:01.798Z"
+    "lastUpdate": "2026-07-16T19:23:01.658Z"
   },
   {
     "id": "9.NE",
     "name": "SU-PRESENCIA-CASTELLANA-2",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-S-P",
-    "activeWanCount": 6,
-    "totalWanCount": 17,
+    "activeWanCount": 4,
+    "totalWanCount": 4,
     "interfaces": [
       {
         "name": "lan0",
@@ -276,19 +290,37 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "lan0",
+        "oper": true
+      },
+      {
+        "name": "wan3.101",
+        "oper": true
+      },
+      {
+        "name": "wan0",
+        "oper": true
+      },
+      {
+        "name": "wan3",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:03.482Z"
+    "lastUpdate": "2026-07-16T19:23:02.720Z"
   },
   {
     "id": "7.NE",
     "name": "SUPRESENCIA-CAMPESTRE-3",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-XS",
-    "activeWanCount": 3,
-    "totalWanCount": 6,
+    "activeWanCount": 2,
+    "totalWanCount": 2,
     "interfaces": [
       {
         "name": "lan1",
@@ -357,19 +389,29 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "Wifao",
+        "oper": true
+      },
+      {
+        "name": "Movistar",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:05.000Z"
+    "lastUpdate": "2026-07-16T19:23:04.780Z"
   },
   {
     "id": "8.NE",
     "name": "SU-PRESENCIA-CASTELLANA-1",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-S-P",
     "activeWanCount": 7,
-    "totalWanCount": 18,
+    "totalWanCount": 7,
     "interfaces": [
       {
         "name": "tlan1",
@@ -569,19 +611,49 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "lan0",
+        "oper": true
+      },
+      {
+        "name": "wan3.101",
+        "oper": true
+      },
+      {
+        "name": "wan3",
+        "oper": true
+      },
+      {
+        "name": "wan3.100",
+        "oper": true
+      },
+      {
+        "name": "wan3.164",
+        "oper": true
+      },
+      {
+        "name": "wan0",
+        "oper": true
+      },
+      {
+        "name": "lan0:v10",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:06.604Z"
+    "lastUpdate": "2026-07-16T19:23:05.887Z"
   },
   {
     "id": "5.NE",
     "name": "SU-PRESENCIA-SUBA",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-XS",
     "activeWanCount": 3,
-    "totalWanCount": 6,
+    "totalWanCount": 3,
     "interfaces": [
       {
         "name": "wan0",
@@ -650,19 +722,33 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "wan0",
+        "oper": true
+      },
+      {
+        "name": "lan0",
+        "oper": true
+      },
+      {
+        "name": "wan1",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:08.116Z"
+    "lastUpdate": "2026-07-16T19:23:06.893Z"
   },
   {
     "id": "11.NE",
     "name": "SU-PRESENCIA-CHIQUINQUIRA",
-    "status": "Degradado",
+    "status": "Operativo",
     "isp": "EC-XS",
     "activeWanCount": 2,
-    "totalWanCount": 6,
+    "totalWanCount": 2,
     "interfaces": [
       {
         "name": "mgmt1",
@@ -731,10 +817,20 @@
         "outBps": 0
       }
     ],
+    "monitoredIfaces": [
+      {
+        "name": "lan0",
+        "oper": true
+      },
+      {
+        "name": "wan0",
+        "oper": true
+      }
+    ],
     "latency": "N/A",
     "packetLoss": "N/A",
     "bandwidthRx": "0.0 Kbps",
     "bandwidthTx": "0.0 Kbps",
-    "lastUpdate": "2026-07-16T17:44:09.587Z"
+    "lastUpdate": "2026-07-16T19:23:08.390Z"
   }
 ]
