@@ -2,6 +2,7 @@ import React from 'react';
 import { LayoutDashboard, Printer, Network, Box, Globe } from 'lucide-react';
 
 const Sidebar: React.FC = () => {
+  const HOST = window.location.hostname;
   return (
     <aside className="w-[260px] h-screen bg-sidebar-bg flex flex-col shrink-0 overflow-hidden">
       <div className="p-8 border-b border-white/5">
@@ -10,29 +11,29 @@ const Sidebar: React.FC = () => {
       </div>
 
       <nav className="flex-grow p-4 space-y-2">
-        <a href="http://10.10.5.189:3000" className="sidebar-link">
+        <a href={`http://${HOST}:3000`} className="sidebar-link">
           <LayoutDashboard size={20} />
           <span>Control Hub</span>
         </a>
-        <a href="http://10.10.5.189:8000/printers" className="sidebar-link">
+        <a href={`http://${HOST}:8000/printers`} className="sidebar-link">
           <Printer size={20} />
           <span>Impresoras</span>
         </a>
         <div className="ml-9 border-l border-white/10 pl-2">
-            <a href="http://10.10.5.189:8000/printers?tab=supplies" className="sidebar-link py-2 text-[13px] opacity-70">
+            <a href={`http://${HOST}:8000/printers?tab=supplies`} className="sidebar-link py-2 text-[13px] opacity-70">
                 <Box size={14} />
                 <span>Insumos</span>
             </a>
         </div>
-        <a href="http://10.10.5.189:5173" className="sidebar-link">
+        <a href={`http://${HOST}:5173`} className="sidebar-link">
           <Network size={20} />
           <span>Analizador IP</span>
         </a>
-        <a href="http://10.10.5.189:8501" className="sidebar-link">
+        <a href={`http://${HOST}:8501`} className="sidebar-link">
           <Box size={20} />
           <span>StockIT Dashboard</span>
         </a>
-        <a href="http://10.10.5.189:3000/aruba" className="sidebar-link active">
+        <a href={`http://${HOST}:3000/aruba`} className="sidebar-link active">
           <Globe size={20} />
           <span>Aruba Monitor</span>
         </a>

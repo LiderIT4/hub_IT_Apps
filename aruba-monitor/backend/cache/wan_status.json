@@ -74,7 +74,11 @@
         "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:01.613Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:01.798Z"
   },
   {
     "id": "9.NE",
@@ -272,7 +276,11 @@
         "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:03.063Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:03.482Z"
   },
   {
     "id": "7.NE",
@@ -283,17 +291,6 @@
     "totalWanCount": 6,
     "interfaces": [
       {
-        "name": "mgmt0",
-        "status": "Inactive",
-        "publicIp": "N/A",
-        "speed": " (auto)",
-        "admin": true,
-        "oper": false,
-        "label": "",
-        "inBps": 0,
-        "outBps": 0
-      },
-      {
         "name": "lan1",
         "status": "Inactive",
         "publicIp": "N/A",
@@ -301,28 +298,6 @@
         "admin": true,
         "oper": false,
         "label": "",
-        "inBps": 0,
-        "outBps": 0
-      },
-      {
-        "name": "wan0",
-        "status": "Active",
-        "publicIp": "N/A",
-        "speed": "1000Mb/s (auto)",
-        "admin": true,
-        "oper": true,
-        "label": "2",
-        "inBps": 0,
-        "outBps": 0
-      },
-      {
-        "name": "lan0",
-        "status": "Active",
-        "publicIp": "N/A",
-        "speed": "1000Mb/s (auto)",
-        "admin": true,
-        "oper": true,
-        "label": "5",
         "inBps": 0,
         "outBps": 0
       },
@@ -347,9 +322,46 @@
         "label": "",
         "inBps": 0,
         "outBps": 0
+      },
+      {
+        "name": "lan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "5",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "mgmt0",
+        "status": "Inactive",
+        "publicIp": "N/A",
+        "speed": " (auto)",
+        "admin": true,
+        "oper": false,
+        "label": "",
+        "inBps": 0,
+        "outBps": 0
+      },
+      {
+        "name": "wan0",
+        "status": "Active",
+        "publicIp": "N/A",
+        "speed": "1000Mb/s (auto)",
+        "admin": true,
+        "oper": true,
+        "label": "2",
+        "inBps": 0,
+        "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:04.524Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:05.000Z"
   },
   {
     "id": "8.NE",
@@ -557,7 +569,11 @@
         "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:05.998Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:06.604Z"
   },
   {
     "id": "5.NE",
@@ -634,7 +650,11 @@
         "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:07.415Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:08.116Z"
   },
   {
     "id": "11.NE",
@@ -711,16 +731,10 @@
         "outBps": 0
       }
     ],
-    "lastUpdate": "2026-05-14T16:34:09.384Z"
-  },
-  {
-    "id": "10.NE",
-    "name": "ELSP-MEDELLIN",
-    "status": "Caído",
-    "isp": "EC-XS",
-    "activeWanCount": 0,
-    "totalWanCount": 0,
-    "interfaces": [],
-    "lastUpdate": "2026-05-14T16:34:09.570Z"
+    "latency": "N/A",
+    "packetLoss": "N/A",
+    "bandwidthRx": "0.0 Kbps",
+    "bandwidthTx": "0.0 Kbps",
+    "lastUpdate": "2026-07-16T17:44:09.587Z"
   }
 ]

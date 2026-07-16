@@ -17,7 +17,7 @@ export interface WanInterface {
 export interface WanSite {
   id: string;
   name: string;
-  status: 'Operativo' | 'Degradado' | 'Caído';
+  status: 'Operativo' | 'Con enlaces caídos' | 'Caído';
   isp: string;
   activeWanCount: number;
   totalWanCount: number;

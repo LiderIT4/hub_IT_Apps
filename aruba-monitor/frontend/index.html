@@ -5,7 +5,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aruba Monitor | NOC Dashboard</title>
-    <link rel="stylesheet" href="http://10.10.5.189:3000/master-design.css">
+    <script>
+      (function() {
+        const HOST = window.location.hostname;
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = `http://${HOST}:3000/master-design.css`;
+        document.head.appendChild(link);
+      })();
+    </script>
     <script>
       // Sync theme from URL or localStorage
       const urlParams = new URLSearchParams(window.location.search);
@@ -25,6 +33,13 @@
   <body class="screen-protect">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script src="http://10.10.5.189:3000/auto-rotate.js"></script>
+    <script>
+      (function() {
+        const HOST = window.location.hostname;
+        const script = document.createElement('script');
+        script.src = `http://${HOST}:3000/auto-rotate.js`;
+        document.body.appendChild(script);
+      })();
+    </script>
   </body>
 </html>

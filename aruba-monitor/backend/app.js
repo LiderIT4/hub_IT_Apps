@@ -46,6 +46,5 @@ app.use((req, res, next) => {
 orchestratorService.startMonitoring();
 
 app.listen(PORT, () => {
-    console.log(`Aruba WAN Monitor Backend running on port ${PORT}`);
-    console.log(`Base URL: http://localhost:${PORT}${baseRoute}`);
+    console.log(`[Aruba] 🚀 Monitor WAN activo en puerto ${PORT}`);
 });

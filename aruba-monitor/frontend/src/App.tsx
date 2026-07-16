@@ -145,10 +145,10 @@ const App: React.FC = () => {
       const totalMonitored = toCheck.length;
       const activeMonitored = toCheck.filter(iface => iface.oper).length;
       
-      let status: 'Operativo' | 'Degradado' | 'Caído' = 'Caído';
+      let status: 'Operativo' | 'Con enlaces caídos' | 'Caído' = 'Caído';
       if (totalMonitored > 0) {
         if (activeMonitored === totalMonitored) status = 'Operativo';
-        else if (activeMonitored > 0) status = 'Degradado';
+        else if (activeMonitored > 0) status = 'Con enlaces caídos';
         else status = 'Caído';
       } else {
         // Fallback for sites with no interfaces or fetch errors
@@ -165,7 +165,7 @@ const App: React.FC = () => {
   }, [sites, monitoredInterfaces, hiddenInterfaces]);
 
   const activeSites = processedSites.filter((s: any) => s.status === 'Operativo').length;
-  const alertSites = processedSites.filter((s: any) => s.status === 'Degradado').length;
+  const alertSites = processedSites.filter((s: any) => s.status === 'Con enlaces caídos').length;
   const downSites = processedSites.filter((s: any) => s.status === 'Caído').length;
 
   return (
@@ -209,7 +209,7 @@ const App: React.FC = () => {
               </div>
               <div>
                 <div className="text-2xl font-bold">{alertSites}</div>
-                <div className="text-xs font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Degradadas</div>
+                <div className="text-xs font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Con enlaces caídos</div>
               </div>
             </div>
 
@@ -266,7 +266,7 @@ const App: React.FC = () => {
                             </div>
                           </td>
                           <td className="py-4">
-                            <span className={`badge ${site.status === 'Operativo' ? 'badge-success' : site.status === 'Degradado' ? 'badge-warning' : 'badge-danger'}`}>
+                            <span className={`badge ${site.status === 'Operativo' ? 'badge-success' : site.status === 'Con enlaces caídos' ? 'badge-warning' : 'badge-danger'}`}>
                               {site.status}
                             </span>
                           </td>
